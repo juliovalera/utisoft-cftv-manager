@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <link rel="manifest" href="/static/manifest.webmanifest?v={{VERSION}}">
+  <script defer src="/static/install.js?v={{VERSION}}"></script>
   <title>Utisoft CFTV Manager</title>
   <link rel="icon" href="/static/icon.svg?v={{VERSION}}">
   <link rel="stylesheet" href="/static/style.css?v={{VERSION}}">
@@ -33,6 +36,13 @@
     </div>
   </header>
   <main>
+    <aside id="installBanner" hidden aria-label="Instalar aplicativo">
+      <img src="/static/utisoft-192.png?v={{VERSION}}" alt="" width="42" height="42">
+      <div><strong>Instalar o Utisoft CFTV Manager?</strong>
+        <small>Abra o painel pelo ícone do aplicativo, em uma janela própria.</small></div>
+      <button id="installLater">Agora não</button>
+      <button id="installApp">Instalar aplicativo</button>
+    </aside>
     <section>
       <div><h2>Monitoramento ao vivo</h2><p id="summary" aria-live="polite"></p></div>
       <div class="view-tools">
@@ -147,6 +157,11 @@
     <form id="preferences">
       <h2 id="systemTitle">Configurações do sistema</h2>
       <p id="systemWarning">As preferências de monitoramento valem para este navegador. Não alteram o DVR.</p>
+      <div class="appInstall">
+        <strong>Aplicativo para computador</strong>
+        <small id="installStatus" role="status"></small>
+        <button id="installFromSystem" type="button" hidden>Instalar aplicativo</button>
+      </div>
       <label for="cameraCount">Quantidade de câmeras</label>
       <select name="cameraCount" id="cameraCount" aria-describedby="countHint">
         <option>1</option><option>2</option><option>4</option><option selected>8</option>

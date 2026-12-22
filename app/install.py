@@ -55,6 +55,16 @@ def install():
         probe.check_returncode()
     subprocess.run(run + ["pip", "--disable-pip-version-check", "check"], check=True)
     subprocess.run(run + ["app.install", "--verificar"], check=True)
+    if sys.stdin.isatty():
+        print("Iniciar o servidor automaticamente ao entrar na sua conta?")
+        print("A opção vale para este usuário e passa a valer no próximo login.")
+        try:
+            answer = input("[S] Ativar / [N] Desativar / [Enter] Manter como está: ").strip().lower()
+        except EOFError:
+            return
+        if answer in ("s", "sim", "n", "não", "nao"):
+            action = "ativar" if answer.startswith("s") else "desativar"
+            subprocess.run(run + ["app.autostart", action], check=True)
 
 
 if __name__ == "__main__":

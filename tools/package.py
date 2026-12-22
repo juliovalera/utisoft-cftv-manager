@@ -7,8 +7,10 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = (
     "README.md .env.example requirements.txt version.json "
-    "app/__init__.py app/archive.py app/config.py app/dvrip.py app/install.py "
+    "app/__init__.py app/autostart.py app/archive.py app/config.py app/dvrip.py app/install.py "
     "app/main.py app/realtime.py app/setup.py app/stream.py app/version.py "
+    "app/static/install.js app/static/manifest.webmanifest app/static/sw.js "
+    "app/static/utisoft-192.png app/static/utisoft-512.png "
     "app/static/archive.js app/static/help.html app/static/help.js app/static/icon.svg "
     "app/static/index.html app/static/live.js app/static/panel.js app/static/preview.js "
     "app/static/realtime.js app/static/style.css app/static/system.js "

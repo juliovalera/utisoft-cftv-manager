@@ -71,7 +71,7 @@
         <li><b>Sem atualização</b> significa que o último quadro ficou parado. Confira o relógio da imagem antes de interpretar a cena.</li>
         <li><b>Offline</b> indica perda de sinal ou falha no processamento. A reconexão é automática, com intervalos de 3 a 60 segundos. Use <b>Tentar novamente</b> para antecipar a tentativa.</li>
         <li><b>Erro</b> pode indicar URL inválida, FFmpeg ausente ou falha do navegador. Confira a mensagem do canal e teste o modo Estável.</li>
-        <li><b>Desconectado</b> indica que o navegador perdeu contato com o servidor local. Confira o terminal onde o sistema foi iniciado.</li>
+        <li><b>Desconectado</b> indica que o navegador perdeu contato com o servidor local. Confira se o servidor local está em execução. Consulte o tópico de início automático.</li>
       </ul>
       <p>Se todas as câmeras falharem, confira se o DVR está ligado, se o computador alcança sua rede e se o endereço, a porta RTSP e as credenciais estão corretos. Se apenas um canal falhar, confira a imagem dele no próprio DVR.</p>
     </details>
@@ -112,10 +112,12 @@
     <details>
       <summary>Instalar, iniciar, atualizar e encerrar o sistema</summary>
       <p>Extraia o ZIP completo em uma pasta pessoal com permissão de escrita. Use Python 3.11 ou superior com venv e pip e acesso à internet durante a instalação. O instalador prepara a pasta <code>.venv</code> e tenta obter uma cópia local do FFmpeg se ele não estiver disponível.</p>
-      <p><b>Linux e BigLinux</b> · Abra o terminal na pasta extraída. Execute <code>bash instalar-linux.sh</code> uma vez. Para abrir o painel, execute <code>bash iniciar-linux.sh</code>.</p>
-      <p><b>Windows 10 ou 11</b> · Dê dois cliques em <code>instalar-windows.cmd</code>. Aguarde a confirmação e, a cada uso, abra <code>iniciar-windows.cmd</code>.</p>
-      <p>Mantenha o terminal aberto e acesse <code>http://127.0.0.1:8787/</code> no mesmo computador. Se a porta estiver ocupada, confira se o painel já está aberto. Para encerrar, termine os downloads e pressione <kbd>Ctrl + C</kbd> no terminal.</p>
-      <p>Para atualizar, pare o servidor, extraia a nova versão em outra pasta e execute o novo instalador. Antes de iniciar, copie apenas o <code>.env</code> anterior para essa pasta se quiser manter as credenciais. Confira a versão em <b>Sobre</b>. Se necessário, recarregue com <kbd>Ctrl + Shift + R</kbd>.</p>
+      <p><b>Linux e BigLinux</b> · No terminal da pasta extraída, execute <code>bash instalar-linux.sh</code>. Para iniciar manualmente, use <code>bash iniciar-linux.sh</code>.</p>
+      <p><b>Windows 10 ou 11</b> · Abra <code>instalar-windows.cmd</code>. Para iniciar manualmente, use <code>iniciar-windows.cmd</code>.</p>
+      <p><b>Início automático</b> · Ao final do instalador, digite <b>S</b> e pressione Enter para iniciar o servidor em segundo plano sempre que entrar na sua conta. Escolha <b>N</b> para desativar ou apenas Enter para manter a escolha. Você pode repetir o instalador. A mudança vale a partir do próximo login.</p>
+      <p><b>Instalar aplicativo (PWA)</b> · Na primeira vez, inicie o servidor manualmente e abra <code>http://127.0.0.1:8787/</code> no Chrome ou Edge. Clique em <b>Instalar aplicativo</b> e confirme no navegador. Se escolher <b>Agora não</b>, procure a opção em <b>Sistema</b> ou no menu do navegador. O botão aparece quando o navegador oferece a instalação.</p>
+      <p>O ícone abre o monitor em uma janela própria. O servidor local precisa estar ativo. Se aparecer a tela de espera, aguarde alguns segundos ou inicie manualmente. Fechar o aplicativo mantém o servidor disponível. Desinstalar o aplicativo pelo navegador não desativa o servidor.</p>
+      <p>Na partida manual, mantenha o terminal aberto e pressione <kbd>Ctrl + C</kbd> para encerrar. Na automática, o servidor acompanha a sessão. Para atualizar, conclua os downloads, extraia a nova versão, execute o instalador e escolha <b>S</b> na nova pasta para atualizar o atalho automático. Copie apenas o <code>.env</code> anterior se quiser manter as credenciais. Saia da sessão do computador e entre novamente. Confira a versão em <b>Sobre</b>.</p>
     </details>
     <details>
       <summary>Privacidade, armazenamento e suporte</summary>

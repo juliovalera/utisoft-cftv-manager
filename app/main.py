@@ -56,6 +56,11 @@ def create_app(config=None, env_path=ROOT / ".env"):
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[HOST])
     app.mount("/static", StaticFiles(directory=STATIC))
 
+    @app.get("/sw.js")
+    async def worker():
+        return Response((STATIC / "sw.js").read_bytes(), media_type="text/javascript",
+                        headers={"Cache-Control": "no-cache"})
+
     @app.get("/")
     async def index():
         html = (STATIC / "index.html").read_text(encoding="utf-8")
@@ -215,5 +220,9 @@ def create_app(config=None, env_path=ROOT / ".env"):
     return app
 
 
-if __name__ == "__main__":
+def main():
     uvicorn.run(create_app(), host=HOST, port=PORT, access_log=False, proxy_headers=False)
+
+
+if __name__ == "__main__":
+    main()

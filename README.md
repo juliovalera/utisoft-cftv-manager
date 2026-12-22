@@ -44,7 +44,7 @@ Abra a pasta extraída no gerenciador de arquivos. Clique com o botão direito e
 bash instalar-linux.sh
 ```
 
-Para iniciar agora e nas próximas vezes, execute o comando abaixo na mesma pasta.
+Para iniciar manualmente na sessão atual, execute o comando abaixo na mesma pasta.
 
 ```bash
 bash iniciar-linux.sh
@@ -54,13 +54,24 @@ bash iniciar-linux.sh
 
 1. Se ainda precisar instalar o Python, habilite o comando `python` no PATH ou o inicializador `py`.
 2. Abra a pasta extraída e dê dois cliques em **instalar-windows.cmd**. Aguarde a mensagem de instalação concluída.
-3. Para iniciar agora e nas próximas vezes, dê dois cliques em **iniciar-windows.cmd**.
+3. Para iniciar manualmente na sessão atual, dê dois cliques em **iniciar-windows.cmd**.
 
-### Abrir o painel
+### Iniciar com o computador
 
-Mantenha o terminal aberto e acesse **[http://127.0.0.1:8787/](http://127.0.0.1:8787/)** no navegador do mesmo computador. Esse endereço é o painel local. O endereço do DVR será informado dentro do formulário.
+No fim da instalação, digite **S** e pressione Enter para iniciar o servidor em segundo plano ao entrar na sua conta. **N** desativa o início automático e **Enter** mantém a escolha atual. A alteração vale no próximo login. Para mudar de ideia, execute novamente o instalador.
 
-Para encerrar, termine os downloads e pressione **Ctrl + C** no terminal. Fechar apenas o navegador mantém o servidor disponível.
+No Linux, o programa usa um atalho de sessão em `~/.config/autostart/utisoft-cftv-manager.desktop` ou no diretório equivalente de `XDG_CONFIG_HOME`. No Windows, usa a entrada **Utisoft CFTV Manager** em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. O servidor fica restrito ao computador e abre as transmissões sob demanda. Mantenha a pasta instalada no mesmo local.
+
+### Instalar o aplicativo no navegador
+
+1. Na primeira utilização, inicie o servidor manualmente ou encerre a sessão e entre novamente após ativar o início automático.
+2. Abra **[http://127.0.0.1:8787/](http://127.0.0.1:8787/)** no Chrome ou Edge do computador. O endereço do DVR será informado dentro do formulário.
+3. Quando aparecer **Instalar aplicativo**, clique e confirme no navegador. Se escolher **Agora não**, a opção continua disponível em **Sistema** enquanto o navegador oferecer a instalação. Também é possível verificar o menu do navegador.
+4. Use o ícone **Utisoft CFTV Manager** no menu de aplicativos para abrir o monitor em janela própria. O navegador controla a disponibilidade do convite e a criação dos atalhos.
+
+O aplicativo web instalável (PWA) depende do servidor Python local. Se o servidor ainda estiver iniciando, a tela de espera tenta reconectar a cada oito segundos após o registro do aplicativo. O recurso não armazena imagens, gravações ou credenciais em cache para uso offline.
+
+Fechar o aplicativo mantém o servidor disponível. Na partida manual, mantenha o terminal aberto e use **Ctrl + C** para encerrar. Na automática, o servidor acompanha a sessão do usuário. Desinstalar o PWA pelo navegador não desativa a inicialização automática.
 
 ## Primeira câmera
 
@@ -136,7 +147,7 @@ O servidor trabalha em memória, sem gravação contínua no computador. Os MP4 
 
 ### Atualizar sem perder as credenciais
 
-Encerre o servidor, extraia a nova versão em outra pasta e execute o instalador correspondente. Antes de iniciar, copie somente o arquivo `.env` da instalação anterior para a nova pasta, se quiser manter os dados de acesso. Confirme a versão em **Sobre**. Use **Ctrl + Shift + R** para atualizar a página se necessário.
+Termine os downloads. Se iniciou pelo terminal, encerre o servidor. Extraia a nova versão em outra pasta e execute o instalador correspondente. Se usa o início automático, escolha **S** na nova pasta para atualizar o destino. Antes de iniciar, copie somente o arquivo `.env` da instalação anterior para a nova pasta, se quiser manter os dados de acesso. Se o servidor anterior foi iniciado automaticamente, saia da sessão do computador e entre novamente. Confirme a versão em **Sobre**. Use **Ctrl + Shift + R** para atualizar a página se necessário.
 
 ## Desenvolvimento
 

@@ -228,3 +228,12 @@ nav button{padding:9px 10px;gap:6px}
 
 #ddnsHint{line-height:1.45;margin:0 0 14px;padding:10px;background:#182733;border-radius:7px;color:#c5d7e5}
 #ddnsHint:before{display:none}
+
+#installBanner,.appInstall{background:#13242d;border:1px solid #2e545b;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+#installBanner{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#installBanner div{flex:1 1 250px}
+#installBanner small{display:block;color:#b6c7d4;margin-top:3px;font-size:13px}
+#installBanner strong,.appInstall strong{letter-spacing:normal;font-size:14px}
+#installApp,#installFromSystem{background:var(--mint);color:#062320}
+#installFromSystem{margin-top:10px}
+@media(max-width:520px){#installBanner img{display:none}#installBanner{gap:4px;padding:10px}#installBanner button{padding:8px;font-size:13px}}
