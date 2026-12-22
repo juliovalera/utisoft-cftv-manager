@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from urllib.parse import unquote, urlsplit
 
+from .config import DomainError
+
 HEADER = struct.Struct("<BB2xII2xHI")
 STAMP = "%Y-%m-%d %H:%M:%S"
 
@@ -46,9 +48,12 @@ def login_value(password):
 async def connect(config):
     if not config.valid():
         raise DVRFailure("Configure o DVR antes de buscar gravações.")
-    url = urlsplit(config.url)
     if not config.dvrip_port:
         raise DVRFailure("Corrija a porta DVRIP em Configurar DVR.")
+    try:
+        url = urlsplit((await config.resolved()).url)
+    except DomainError as error:
+        raise DVRFailure(str(error)) from None
     reader, writer = await asyncio.wait_for(asyncio.open_connection(url.hostname, config.dvrip_port), 8)
     try:
         client = Client(reader, writer)

@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .config import Config, HOST, PORT, ROOT, MAX_CHANNELS
+from .config import Config, DomainError, HOST, PORT, ROOT, MAX_CHANNELS
 from .stream import Stream
 from .setup import candidate, preview
 from .archive import install_archive
@@ -140,15 +140,17 @@ def create_app(config=None, env_path=ROOT / ".env"):
         try:
             proposed = candidate(data, primary.config.ffmpeg, primary.config.dvrip_port)
         except ValueError:
-            raise HTTPException(400, "Confira o IPv4 da rede local, as portas, o usuário e caminho.") from None
+            raise HTTPException(400, "Confira o tipo de conexão, o endereço, as portas, o usuário e o caminho.") from None
         if testing.locked():
             raise HTTPException(409, "Já existe um teste em andamento.")
         async with testing:
             pending = None
             try:
                 frame = await preview(proposed)
+            except DomainError as error:
+                raise HTTPException(422, str(error)) from None
             except (TimeoutError, ValueError):
-                raise HTTPException(422, "Sem imagem. Confira IP, porta, credenciais e caminho RTSP.") from None
+                raise HTTPException(422, "Sem imagem. Confira endereço, porta, credenciais e caminho RTSP.") from None
             except OSError:
                 raise HTTPException(503, "Falha ao executar o FFmpeg.") from None
             ticket = secrets.token_hex(24)

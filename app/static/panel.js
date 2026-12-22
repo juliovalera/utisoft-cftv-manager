@@ -283,6 +283,25 @@ function changeFormat() {
   form.elements.path.required = manual;
 }
 
+const connection = form.elements.connection;
+const address = form.elements.ip;
+let addresses, previousConnection;
+function showAddress() {
+  const remote = connection.value === "ddns";
+  previousConnection = connection.value;
+  $("#hostLabel").textContent = remote ? "Domínio DDNS" : "Endereço IP";
+  $("#ddnsHint").hidden = !remote;
+  address.placeholder = remote ? "dvr.exemplo.com" : "IPv4 da rede local";
+  address.maxLength = remote ? 253 : 15;
+  address.value = addresses[connection.value];
+}
+connection.onchange = () => {
+  addresses[previousConnection] = address.value;
+  showAddress();
+  invalidate();
+  address.focus();
+};
+
 let settingsRequest;
 async function openSettings() {
   if (modal.open) return;
@@ -302,7 +321,11 @@ async function openSettings() {
     if (!response.ok) throw Error();
     const saved = await response.json();
     if (settingsRequest !== request || !modal.open) return;
-    for (const key of ["ip", "port", "dvrip"]) form.elements[key].value = saved[key];
+    connection.value = saved.connection || "local";
+    addresses = {local:"", ddns:""};
+    addresses[connection.value] = saved.ip;
+    showAddress();
+    for (const key of ["port", "dvrip"]) form.elements[key].value = saved[key];
     invalidate();
   } catch {
     if (settingsRequest !== request || !modal.open) return;
@@ -387,6 +410,12 @@ form.onsubmit = event => {
   if (sending) return;
   invalidate();
   const data = Object.fromEntries(new FormData(form));
+  if (data.connection === "ddns" && (!data.ip.includes(".") || /[^a-z0-9.-]/i.test(data.ip.trim()))) {
+    feedback.className = "error";
+    feedback.textContent = "Digite apenas o domínio DDNS, por exemplo dvr.exemplo.com.";
+    address.focus();
+    return;
+  }
   if ($("#format").value === "xm") data.path = "xm";
   configure("testar", data);
 };

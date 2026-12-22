@@ -23,11 +23,13 @@
     <details>
       <summary>Configurar o DVR, o usuário e a senha</summary>
       <ol>
-        <li>Em <b>Configurar DVR</b>, informe o endereço IPv4 do gravador na rede local. Confira no equipamento as portas RTSP para vídeo ao vivo e DVRIP para gravações. Na primeira instalação, o IP começa vazio e as portas sugeridas podem ser editadas.</li>
-        <li>Digite o usuário e a senha do gravador. <b>Mostrar</b> revela a senha na tela. Ao reabrir o formulário, o painel mostra o IP e as portas desta instalação. Para testar uma alteração, digite novamente o usuário e a senha.</li>
+        <li>Em <b>Configurar DVR</b>, escolha <b>IP local</b> para o IPv4 privado do gravador ou <b>Domínio DDNS</b> para um nome já configurado. Confira no equipamento as portas RTSP para vídeo ao vivo e DVRIP para gravações. Na primeira instalação, o endereço começa vazio e as portas sugeridas podem ser editadas.</li>
+        <li>Digite o usuário e a senha do gravador. <b>Mostrar</b> revela a senha na tela. Ao reabrir o formulário, o painel mostra o endereço e as portas desta instalação. Para testar uma alteração, digite novamente o usuário e a senha.</li>
         <li>Se o equipamento for compatível com XMEye, escolha <b>Testar XMEye · canal 1</b> e clique em <b>Testar conexão</b>. Aguarde até 15 segundos.</li>
         <li>Confira a imagem, marque <b>Confirmo que esta é a CAM01</b> e clique em <b>Salvar e conectar</b> em até três minutos. Se editar algum campo, teste novamente.</li>
       </ol>
+      <p><b>DDNS</b> · Digite somente o domínio de confiança, como <code>dvr.exemplo.com</code>, sem protocolo, porta ou caminho. Informe as portas de acesso nos campos separados. O painel consulta o IPv4 do domínio ao conectar ou reconectar. O DDNS não abre portas nem criptografa o tráfego. O gravador precisa estar acessível pela rede. Não exponha o painel local à internet.</p>
+      <p>Salvar substitui o endereço usado pelo painel. Para voltar ao IP local, escolha esse tipo de conexão, informe o endereço e confirme a imagem novamente. Cancelar mantém a configuração anterior.</p>
       <p>O teste de imagem verifica o vídeo ao vivo. Para conferir a porta DVRIP, faça uma busca em <b>Gravações</b> após salvar. O perfil XMEye aplica a configuração aos canais selecionados. Use o caminho manual só se conhecer o endereço RTSP. Informe a parte após a porta, começando pela barra, sem credenciais. Fora do padrão XMEye, apenas a CAM01 fica disponível.</p>
       <p>Cancelar o teste mantém a configuração anterior. Salvar altera o arquivo local <code>.env</code>, reinicia as transmissões e encerra transferências de gravações em andamento.</p>
     </details>
@@ -71,7 +73,7 @@
         <li><b>Erro</b> pode indicar URL inválida, FFmpeg ausente ou falha do navegador. Confira a mensagem do canal e teste o modo Estável.</li>
         <li><b>Desconectado</b> indica que o navegador perdeu contato com o servidor local. Confira o terminal onde o sistema foi iniciado.</li>
       </ul>
-      <p>Se todas as câmeras falharem, confira se o DVR está ligado, se o computador alcança sua rede e se o IP, a porta RTSP e as credenciais estão corretos. Se apenas um canal falhar, confira a imagem dele no próprio DVR.</p>
+      <p>Se todas as câmeras falharem, confira se o DVR está ligado, se o computador alcança sua rede e se o endereço, a porta RTSP e as credenciais estão corretos. Se apenas um canal falhar, confira a imagem dele no próprio DVR.</p>
     </details>
     <details>
       <summary>Buscar gravações antigas por câmera, data e horário</summary>

@@ -1,12 +1,9 @@
 import asyncio
 from contextlib import suppress
-from ipaddress import IPv4Address, IPv4Network
+from ipaddress import IPv4Address
 from urllib.parse import quote
 
-from .config import Config, DEFAULT_DVRIP, parse_port
-
-NETWORKS = tuple(map(IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
-
+from .config import Config, DEFAULT_DVRIP, NETWORKS, is_domain, parse_port
 
 def candidate(data, ffmpeg, default_dvrip=DEFAULT_DVRIP):
     if not isinstance(data, dict):
@@ -17,8 +14,16 @@ def candidate(data, ffmpeg, default_dvrip=DEFAULT_DVRIP):
     if not all(isinstance(v, str) and len(v) <= 1024 and v.isprintable()
                for v in (ip, port, user, password, path) if v != ""):
         raise ValueError
-    host = IPv4Address(ip)
-    if not any(host in network for network in NETWORKS):
+    connection = data.get("connection", "local")
+    if connection == "ddns":
+        host = ip.strip().lower().removesuffix(".")
+        if not is_domain(host):
+            raise ValueError
+    elif connection == "local":
+        host = IPv4Address(ip)
+        if not any(host in network for network in NETWORKS):
+            raise ValueError
+    else:
         raise ValueError
     port = parse_port(port)
     dvrip = parse_port(data.get("dvrip", str(default_dvrip)))
@@ -35,6 +40,7 @@ def candidate(data, ffmpeg, default_dvrip=DEFAULT_DVRIP):
 
 
 async def preview(config):
+    config = await config.resolved()
     process = await asyncio.create_subprocess_exec(
         config.ffmpeg, "-nostdin", "-loglevel", "error", "-rtsp_transport", "tcp",
         "-timeout", "8000000", "-i", config.url, "-map", "0:v:0", "-an",

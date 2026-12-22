@@ -14,7 +14,7 @@
 
 ---
 
-O **Utisoft CFTV Manager** conecta um computador a um gravador compatível na rede local. O vídeo ao vivo chega por RTSP. Para rever uma ocorrência, o programa consulta o índice do DVR por DVRIP e prepara os arquivos escolhidos em MP4.
+O **Utisoft CFTV Manager** conecta um computador a um gravador compatível por IP local ou domínio DDNS. O vídeo ao vivo chega por RTSP. Para rever uma ocorrência, o programa consulta o índice do DVR por DVRIP e prepara os arquivos escolhidos em MP4.
 
 | O que você quer fazer? | Onde encontrar |
 | --- | --- |
@@ -64,11 +64,19 @@ Para encerrar, termine os downloads e pressione **Ctrl + C** no terminal. Fechar
 
 ## Primeira câmera
 
-1. No cabeçalho, abra **Configurar DVR**. Informe o IPv4 privado do gravador, o usuário e a senha de acesso.
+1. No cabeçalho, abra **Configurar DVR**. Escolha **IP local** ou **Domínio DDNS** e informe o endereço do gravador, o usuário e a senha de acesso.
 2. Confira as portas no próprio equipamento. **RTSP** é a porta da imagem ao vivo e **DVRIP** é usada na pesquisa de gravações. Os valores sugeridos são editáveis.
 3. Escolha **Testar XMEye · canal 1** e clique em **Testar conexão**. Aguarde até 15 segundos pela prévia.
 4. Confira a cena. Se corresponder à primeira câmera, marque **Confirmo que esta é a CAM01** e clique em **Salvar e conectar** em até três minutos.
 5. Em **Sistema**, selecione o número de canais que seu gravador oferece e clique em **Salvar**. Para verificar o acesso às gravações, faça uma busca separada.
+
+### Usar um domínio DDNS
+
+Em **Configurar DVR → Tipo de conexão → Domínio DDNS**, digite apenas o nome já cadastrado, como `dvr.exemplo.com`. Preencha as portas RTSP e DVRIP separadamente. Use somente um domínio de confiança. Teste a CAM01 e confira a imagem antes de salvar. Uma busca em **Gravações** verifica o acesso DVRIP.
+
+O painel mantém o nome salvo e consulta o IPv4 ao iniciar cada conexão. Ele não cadastra nem atualiza o domínio no provedor. O DDNS não abre portas, não contorna CGNAT e não adiciona criptografia. É necessário que o DVR já esteja acessível a partir do computador. O painel web permanece em `127.0.0.1:8787`.
+
+Salvar substitui a configuração anterior. Para retornar ao IP local, selecione **IP local** e repita o teste com o endereço privado.
 
 > **Privacidade**  
 > O painel escuta somente em `127.0.0.1:8787` e não tem login próprio. Use um computador de confiança. As credenciais ficam no arquivo local `.env` e podem aparecer nos argumentos do FFmpeg. Proteja esse arquivo e nunca publique URLs completas, senhas ou imagens privadas. As preferências de visualização ficam no navegador.

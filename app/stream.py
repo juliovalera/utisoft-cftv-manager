@@ -4,7 +4,7 @@ import time
 from collections import OrderedDict
 from contextlib import suppress
 
-from .config import Config, HOST, PORT
+from .config import Config, DomainError, HOST, PORT
 from .realtime import Broadcast
 
 
@@ -68,7 +68,7 @@ class Stream:
                 self.token = secrets.token_hex(24)
                 self.updated = self.viewer
                 try:
-                    args = command(self.config, self.token)
+                    args = command(await self.config.resolved(), self.token)
                     output = asyncio.subprocess.PIPE if "pipe:1" in args else asyncio.subprocess.DEVNULL
                     self.process = await asyncio.create_subprocess_exec(
                         *args, stdout=output, stderr=asyncio.subprocess.DEVNULL,
@@ -77,6 +77,8 @@ class Stream:
                         self.reader = asyncio.create_task(self.broadcast.read(self.process.stdout))
                     self.generation += 1
                     self.state = "conectando"
+                except DomainError:
+                    await self.stop("offline")
                 except (OSError, ValueError):
                     await self.stop("erro")
             return self.state

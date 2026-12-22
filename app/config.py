@@ -1,4 +1,8 @@
-from dataclasses import dataclass, field
+import asyncio
+import re
+import socket
+from dataclasses import dataclass, field, replace
+from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
 from shutil import which
 from urllib.parse import urlsplit
@@ -12,6 +16,20 @@ HOST = "127.0.0.1"
 PORT = 8787
 DEFAULT_DVRIP = 34567
 MAX_CHANNELS = 32
+
+
+NETWORKS = tuple(map(IPv4Network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
+LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+
+
+class DomainError(ValueError):
+    pass
+
+
+def is_domain(host):
+    labels = host.split(".")
+    return (len(host) <= 253 and len(labels) >= 2 and labels[-1].isalpha()
+            and labels[-1] != "localhost" and all(LABEL.fullmatch(s) for s in labels))
 
 
 def parse_port(value):
@@ -45,8 +63,36 @@ class Config:
     def form_values(self):
         # A URL pode conter credenciais tanto na autoridade quanto no caminho.
         url = urlsplit(self.url) if self.valid() else None
-        return {"ip": url.hostname if url else "", "port": (url.port if url else None) or 554,
-                "dvrip": self.dvrip_port or ""}
+        host = url.hostname if url else ""
+        values = {"ip": host, "port": (url.port if url else None) or 554,
+                  "dvrip": self.dvrip_port or ""}
+        if is_domain(host):
+            values["connection"] = "ddns"
+        return values
+
+    async def resolved(self):
+        # O domínio permanece no .env. Use apenas o IPv4 validado nesta conexão.
+        url = urlsplit(self.url)
+        host = url.hostname
+        if not host or not is_domain(host):
+            return self
+        try:
+            addresses = await asyncio.wait_for(
+                asyncio.get_running_loop().getaddrinfo(
+                    host + ".", None, family=socket.AF_INET, type=socket.SOCK_STREAM
+                ), 4
+            )
+        except (OSError, UnicodeError):
+            raise DomainError("Não foi possível resolver o domínio DDNS. Confira o nome e a rede.") from None
+        for entry in addresses:
+            ip = IPv4Address(entry[4][0])
+            if ((ip.is_global and not ip.is_multicast and not ip.is_reserved)
+                    or any(ip in network for network in NETWORKS)):
+                userinfo, sep, _ = url.netloc.rpartition("@")
+                port = f":{url.port}" if url.port else ""
+                authority = f"{userinfo}{sep}{ip}{port}"
+                return replace(self, url=url._replace(netloc=authority).geturl())
+        raise DomainError("O domínio DDNS não retornou um IPv4 permitido para o DVR.")
 
     def save(self, path):
         # Grava os dois campos juntos, preservando outras opções e comentários.

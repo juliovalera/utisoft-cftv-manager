@@ -225,3 +225,6 @@ nav button{padding:9px 10px;gap:6px}
   .dense article:not(.zoom) .badge{font-size:9px;max-width:48%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   .dense article:not(.zoom) strong{letter-spacing:0;font-size:9px}
 }
+
+#ddnsHint{line-height:1.45;margin:0 0 14px;padding:10px;background:#182733;border-radius:7px;color:#c5d7e5}
+#ddnsHint:before{display:none}
