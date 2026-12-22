@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utisoft CFTV Manager</title>
+  <link rel="icon" href="/static/icon.svg?v={{VERSION}}">
+  <link rel="stylesheet" href="/static/style.css?v={{VERSION}}">
+  <script defer src="/static/vendor/hls.light.min.js?v={{VERSION}}"></script>
+  <script defer src="/static/preview.js?v={{VERSION}}"></script>
+  <script defer src="/static/realtime.js?v={{VERSION}}"></script>
+  <script defer src="/static/live.js?v={{VERSION}}"></script>
+  <script defer src="/static/system.js?v={{VERSION}}"></script>
+  <script defer src="/static/panel.js?v={{VERSION}}"></script>
+  <script defer src="/static/archive.js?v={{VERSION}}"></script>
+  <script defer src="/static/help.js?v={{VERSION}}"></script>
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M20 1 37 7v12Q36 32 20 39 4 32 3 19V7Z"/><path fill="#092123" d="M8 18Q20 5 32 18 20 32 8 18"/><circle cx="20" cy="18" r="5" fill="currentColor"/></svg>Utisoft <span>CFTV Manager</span></h1>
+    <div class="tools"><time></time>
+      <button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Gravações</button>
+      <button id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5m5 0h6M4 17h9m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Configurar DVR</button>
+      <button id="systemButton" aria-haspopup="dialog" aria-controls="system" title="Configurações do sistema">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3M8 21h8"/></svg>Sistema
+      </button>
+      <button id="helpButton" aria-haspopup="dialog" aria-controls="help">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.3M12 17v.1"/></svg>Ajuda
+      </button>
+      <button id="aboutButton" aria-haspopup="dialog" aria-controls="about">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Sobre
+      </button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div><h2>Monitoramento ao vivo</h2><p id="summary" aria-live="polite"></p></div>
+      <div class="view-tools">
+        <select id="mode" aria-label="Modo de transmissão">
+          <option value="fast">Baixa latência</option>
+          <option value="stable">Estável (HLS)</option>
+        </select>
+        <select id="fit" aria-label="Ajuste da imagem" title="Ajuste da imagem de todas as câmeras">
+          <option value="contain" title="Imagem inteira, na proporção original">Original</option>
+          <option value="cover" title="Preenche o quadro, com possíveis cortes">Preencher</option>
+          <option value="fill" title="Preenche sem cortes, podendo deformar a imagem">Esticar</option>
+        </select>
+        <select id="spotlight" aria-label="Câmera em destaque" title="Destacar uma câmera na grade"></select>
+        <nav aria-label="Formato da grade"></nav>
+      </div>
+    </section>
+    <div id="grid"></div>
+    <footer>
+      <span id="range"></span>
+      <div id="pages">
+        <button id="prev" aria-label="Página anterior">‹</button>
+        <span id="page"></span>
+        <button id="next" aria-label="Próxima página">›</button>
+      </div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <form id="setup" autocomplete="off">
+      <h2 id="title">Configurar DVR</h2>
+      <p>RTSP transmite vídeo ao vivo. DVRIP acessa as gravações. O teste de imagem verifica apenas a conexão RTSP.</p>
+      <fieldset>
+        <div class="address">
+          <label>Endereço IP<input name="ip" required placeholder="IPv4 da rede local" maxlength="15"></label>
+          <label>Porta RTSP<input name="port" required type="number" min="1" max="65535"></label>
+          <label>Porta DVRIP<input name="dvrip" required type="number" min="1" max="65535"></label>
+        </div>
+        <label>Usuário<input name="user" required maxlength="128" placeholder="Usuário do DVR"></label>
+        <label>Senha<span class="secret"><input name="password" type="password" autocomplete="new-password" maxlength="256"><button type="button" id="reveal">Mostrar</button></span></label>
+        <label>Formato RTSP<select id="format">
+          <option value="xm">Testar XMEye · canal 1</option>
+          <option value="manual">Informar caminho manualmente</option>
+        </select></label>
+        <label id="custom" hidden>Caminho após a porta, sem credenciais<input name="path" placeholder="/…" maxlength="1024" pattern="/.*"></label>
+      </fieldset>
+      <p id="feedback" role="status"></p>
+      <div id="result" hidden>
+        <img alt="Imagem de teste da CAM01">
+        <label><input id="verified" type="checkbox"> Confirmo que esta é a CAM01</label>
+      </div>
+      <div class="actions">
+        <button type="button" id="cancel">Cancelar</button>
+        <button id="test" type="submit">Testar conexão</button>
+        <button id="save" type="button" disabled>Salvar e conectar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="archive" aria-labelledby="archiveTitle">
+    <div class="archive-head"><h2 id="archiveTitle">Gravações do DVR</h2><button id="closeArchive">Fechar ×</button></div>
+    <p>Use o horário do gravador. A busca inclui arquivos inteiros que coincidem com o período.</p>
+    <form id="searchFiles">
+      <label>Câmera<select id="channel"></select></label>
+      <label>Data<input id="day" type="date" required></label>
+      <label>De<input id="from" type="time" value="00:00" required></label>
+      <label>Até<input id="until" type="time" value="23:59" required></label>
+      <button id="search">Buscar</button>
+    </form>
+    <div class="archive-head">
+      <p role="status" id="notice">Escolha uma câmera e uma data para buscar.</p>
+      <button id="abort" hidden>Cancelar transferência</button>
+      <a id="export" hidden>Baixar MP4</a>
+    </div>
+    <div id="transfer" hidden>
+      <progress id="progress" max="100" aria-label="Transferência da gravação"></progress>
+      <span id="rate"></span>
+    </div>
+    <div id="screen" hidden>
+      <video id="recorded" muted controls playsinline preload="auto" hidden></video>
+      <button id="fullscreen" hidden>Tela cheia</button>
+    </div>
+    <div id="batch" hidden>
+      <div id="selection">
+        <label><input type="checkbox" id="selectPage"> Selecionar página</label>
+        <span id="selectedCount" aria-live="polite"></span>
+        <button id="clearSelection">Limpar seleção</button>
+        <button id="downloadSelected">Baixar selecionados</button>
+      </div>
+      <p id="downloadHint" hidden>Se o navegador solicitar, permita vários downloads para este painel. Confira os arquivos na lista de downloads.</p>
+      <div id="queue" hidden>
+        <div class="archive-head">
+          <span id="queueStatus" role="status"></span>
+          <div class="queueActions">
+            <button id="pauseQueue">Pausar após este arquivo</button>
+            <button id="stopQueue">Cancelar fila</button>
+          </div>
+        </div>
+        <progress id="queueProgress" aria-label="Progresso geral da fila"></progress>
+      </div>
+    </div>
+    <div id="matches"></div>
+    <div id="pagination" hidden>
+      <button id="back">Anterior</button><span id="position"></span><button id="forward">Próxima</button>
+    </div>
+  </dialog>
+  <dialog id="system" aria-labelledby="systemTitle">
+    <form id="preferences">
+      <h2 id="systemTitle">Configurações do sistema</h2>
+      <p id="systemWarning">As preferências de monitoramento valem para este navegador. Não alteram o DVR.</p>
+      <label for="cameraCount">Quantidade de câmeras</label>
+      <select name="cameraCount" id="cameraCount" aria-describedby="countHint">
+        <option>1</option><option>2</option><option>4</option><option selected>8</option>
+        <option>9</option><option>16</option><option>32</option>
+      </select>
+      <small id="countHint">Escolha o total de canais disponíveis no DVR para o painel e as gravações. Grades maiores usam mais rede e processamento.</small>
+      <label><input type="checkbox" name="keep">
+        <span>Manter câmeras conectadas em segundo plano
+          <small>Preserva a conexão dos canais da página enquanto a aba estiver conectada ao servidor, mesmo minimizada. Usa rede e processamento.</small>
+        </span>
+      </label>
+      <label><input type="checkbox" name="protect">
+        <span>Evitar reconexões por pausa do navegador
+          <small>Se a imagem parar fora de foco, indica “Pausada” e aguarda o retorno. Falhas detectadas pelo servidor continuam visíveis.</small>
+        </span>
+      </label>
+      <label><input type="checkbox" name="live">
+        <span>Voltar à imagem atual
+          <small>Ao retornar à aba ou janela, avança para o trecho mais recente disponível. Não interfere na reprodução de gravações.</small>
+        </span>
+      </label>
+      <label for="idle">Liberar canais sem uso após</label>
+      <select name="idle" id="idle">
+        <option value="10">10 segundos</option><option value="20">20 segundos (padrão)</option>
+        <option value="60">1 minuto</option><option value="120">2 minutos</option>
+      </select>
+      <div class="actions">
+        <button id="defaults" type="button">Restaurar padrão</button>
+        <button id="closeSystem" type="button">Cancelar</button>
+        <button id="saveSystem" type="submit">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  {{HELP}}
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="about-heading">
+      <img src="/static/icon.svg?v={{VERSION}}" alt="" width="48" height="48">
+      <h2 id="aboutTitle">Utisoft CFTV Manager</h2>
+    </div>
+    <p>Monitoramento de câmeras ao vivo, reprodução e recuperação de gravações do DVR.</p>
+    <dl>
+      <dt>Versão do sistema</dt>
+      <dd id="version">{{VERSION}}</dd>
+      <dt>Desenvolvedor</dt>
+      <dd id="developer">Júlio César Valera</dd>
+      <dd>Professor de matemática, programação e robótica</dd>
+      <dt>E-mail</dt>
+      <dd><a href="mailto:julio@projetos.tec.br">julio@projetos.tec.br</a></dd>
+    </dl>
+    <form method="dialog" class="actions"><button autofocus>Fechar</button></form>
+  </dialog>
+  <template>
+    <article>
+      <video muted autoplay playsinline hidden aria-label="Transmissão da CAM01"></video>
+      <div class="bar">
+        <strong></strong>
+        <button class="star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1.2 7L12 18l-6.2 3.5L7 14.5l-5-5 7-1Z"/></svg></button>
+        <span class="badge"></span>
+      </div>
+      <div class="message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4"/></svg>
+        <span></span>
+        <button class="retry" hidden>Tentar novamente</button>
+      </div>
+      <button class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </article>
+  </template>
+</body>
+</html>

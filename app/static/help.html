@@ -1,0 +1,125 @@
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="help-head">
+    <div>
+      <h2 id="helpTitle">Ajuda</h2>
+      <small>Utisoft CFTV Manager · Versão {{VERSION}}</small>
+    </div>
+    <form method="dialog"><button>Fechar ×</button></form>
+  </div>
+  <label for="helpSearch">O que você quer fazer?</label>
+  <input type="search" id="helpSearch" autofocus placeholder="Buscar por câmera, senha, atraso, download…" autocomplete="off">
+  <div id="helpCount" role="status"></div>
+  <div id="topics">
+    <details open>
+      <summary>Primeiros passos</summary>
+      <p>O painel mostra até 32 câmeras, de CAM01 a CAM32. O DVR é o gravador que guarda os vídeos. O computador recebe as imagens ao vivo e permite consultar e baixar gravações antigas.</p>
+      <ol>
+        <li>Se a CAM01 estiver <b>Pendente</b>, abra <b>Configurar DVR</b>. Se as câmeras já estiverem ao vivo, a configuração está salva.</li>
+        <li>Em <b>Sistema</b>, escolha a <b>Quantidade de câmeras</b> e clique em <b>Salvar</b>. Use o ícone no canto inferior direito de uma imagem para ampliá-la. Pressione <kbd>Esc</kbd> para voltar.</li>
+        <li>Para rever um acontecimento, abra <b>Gravações</b>, escolha câmera, data e horário e clique em <b>Buscar</b>.</li>
+      </ol>
+      <p>Abra os tópicos abaixo ou pesquise uma palavra. Para consultar a versão e os dados do desenvolvedor, clique em <b>Sobre</b>.</p>
+    </details>
+    <details>
+      <summary>Configurar o DVR, o usuário e a senha</summary>
+      <ol>
+        <li>Em <b>Configurar DVR</b>, informe o endereço IPv4 do gravador na rede local. Confira no equipamento as portas RTSP para vídeo ao vivo e DVRIP para gravações. Na primeira instalação, o IP começa vazio e as portas sugeridas podem ser editadas.</li>
+        <li>Digite o usuário e a senha do gravador. <b>Mostrar</b> revela a senha na tela. Ao reabrir o formulário, o painel mostra o IP e as portas desta instalação. Para testar uma alteração, digite novamente o usuário e a senha.</li>
+        <li>Se o equipamento for compatível com XMEye, escolha <b>Testar XMEye · canal 1</b> e clique em <b>Testar conexão</b>. Aguarde até 15 segundos.</li>
+        <li>Confira a imagem, marque <b>Confirmo que esta é a CAM01</b> e clique em <b>Salvar e conectar</b> em até três minutos. Se editar algum campo, teste novamente.</li>
+      </ol>
+      <p>O teste de imagem verifica o vídeo ao vivo. Para conferir a porta DVRIP, faça uma busca em <b>Gravações</b> após salvar. O perfil XMEye aplica a configuração aos canais selecionados. Use o caminho manual só se conhecer o endereço RTSP. Informe a parte após a porta, começando pela barra, sem credenciais. Fora do padrão XMEye, apenas a CAM01 fica disponível.</p>
+      <p>Cancelar o teste mantém a configuração anterior. Salvar altera o arquivo local <code>.env</code>, reinicia as transmissões e encerra transferências de gravações em andamento.</p>
+    </details>
+    <details>
+      <summary>Escolher a grade, ampliar e ajustar a imagem</summary>
+      <p>Em <b>Sistema → Quantidade de câmeras</b>, escolha 1, 2, 4, 8 (padrão), 9, 16 ou 32 conforme o DVR. A opção vale para este navegador e define os canais listados em Gravações. Selecionar mais canais não aumenta a capacidade do gravador.</p>
+      <p>O painel abre na grade que mostra todos os canais. Use <b>2×1</b> para duas câmeras, <b>4×2</b> para oito, <b>3×3</b> para nove, <b>4×4</b> para 16 e <b>8×4</b> para 32. A grade redistribui as câmeras da última página para ocupar os espaços livres. Se o vídeo ficar lento, escolha uma grade menor. As setas na parte inferior mudam a página nas grades menores. O contador considera os canais da página atual.</p>
+      <p>Para manter uma câmera maior junto das outras, clique na estrela ao lado do nome ou escolha a câmera em <b>Sem destaque</b>. Ela aparece primeiro quando estiver na página. Clique na estrela novamente ou selecione <b>Sem destaque</b> para desfazer. O navegador lembra a escolha. Em celulares, o destaque fica no início da lista.</p>
+      <p>Para ampliar, clique no ícone no canto inferior direito da câmera. Clique novamente ou use <kbd>Esc</kbd> para restaurar a grade.</p>
+      <ul>
+        <li><b>Original</b> mostra toda a imagem sem distorção. Câmeras com proporções diferentes podem ter faixas pretas maiores.</li>
+        <li><b>Preencher</b> mantém as proporções e pode cortar as bordas.</li>
+        <li><b>Esticar</b> ocupa todo o quadro sem cortes, mas pode deformar objetos.</li>
+      </ul>
+      <p>O ajuste vale para todos os canais ao vivo, inclusive ampliados. Ele não altera os arquivos do DVR. O navegador lembra essa preferência quando o armazenamento local está disponível.</p>
+    </details>
+    <details>
+      <summary>Reduzir o atraso ou estabilizar a transmissão</summary>
+      <p><b>Baixa latência</b> é o padrão. O navegador recebe o vídeo H.264 em pequenos fragmentos por WebSocket. A primeira imagem pode levar alguns segundos. O atraso varia conforme o gravador, a rede e o navegador.</p>
+      <p>Se a imagem travar com frequência, experimente <b>Estável (HLS)</b>. Esse modo acumula segmentos de vídeo e pode aumentar o atraso. Se o modo rápido falhar, o painel tenta HLS naquele canal. O resumo indica quantos canais usam essa alternativa.</p>
+      <p>Para tentar o modo rápido novamente, selecione Estável e depois Baixa latência. A troca reinicia os reprodutores ao vivo. O navegador guarda a escolha quando possível.</p>
+    </details>
+    <details>
+      <summary>Manter as câmeras em segundo plano</summary>
+      <p>Abra <b>Sistema</b> no cabeçalho. Você pode combinar as opções abaixo e clicar em <b>Salvar</b>. Elas começam desligadas e são lembradas neste navegador. Para desfazer as escolhas, clique em <b>Restaurar padrão</b> e depois em <b>Salvar</b>.</p>
+      <ul>
+        <li><b>Manter câmeras conectadas em segundo plano</b> mantém os canais da página em uso enquanto a conexão de presença com o servidor estiver aberta, nos modos Baixa latência e Estável. Isso consome rede e processamento mesmo com a janela minimizada.</li>
+        <li><b>Evitar reconexões por pausa do navegador</b> evita reiniciar o reprodutor por falta de avanço quando a aba está oculta ou a janela perde o foco. O indicador Pausada identifica uma pausa local nessas condições. O servidor continua verificando o sinal do DVR.</li>
+        <li><b>Voltar à imagem atual</b> tenta avançar até o vídeo mais recente disponível ao retomar o painel, sem alterar a reprodução de gravações.</li>
+      </ul>
+      <p>Em <b>Liberar canais sem uso após</b>, escolha 10, 20, 60 ou 120 segundos. O padrão é 20 segundos. Ao mudar de página ou fechar a última aba, o servidor libera os canais que ninguém estiver usando após esse prazo.</p>
+      <p>Se o navegador descartar a aba, a conexão cair ou o computador entrar em suspensão, o painel poderá precisar reconectar. Aguarde o indicador Ao vivo e confira a hora exibida na imagem.</p>
+    </details>
+    <details>
+      <summary>Entender os indicadores e recuperar uma câmera offline</summary>
+      <ul>
+        <li><b>Pendente ou Inativa</b> indica que falta configurar o DVR ou habilitar o canal pelo perfil correto.</li>
+        <li><b>Conectando</b> indica que o painel aguarda a reprodução. <b>Ao vivo</b> indica que o vídeo está avançando.</li>
+        <li><b>Sem atualização</b> significa que o último quadro ficou parado. Confira o relógio da imagem antes de interpretar a cena.</li>
+        <li><b>Offline</b> indica perda de sinal ou falha no processamento. A reconexão é automática, com intervalos de 3 a 60 segundos. Use <b>Tentar novamente</b> para antecipar a tentativa.</li>
+        <li><b>Erro</b> pode indicar URL inválida, FFmpeg ausente ou falha do navegador. Confira a mensagem do canal e teste o modo Estável.</li>
+        <li><b>Desconectado</b> indica que o navegador perdeu contato com o servidor local. Confira o terminal onde o sistema foi iniciado.</li>
+      </ul>
+      <p>Se todas as câmeras falharem, confira se o DVR está ligado, se o computador alcança sua rede e se o IP, a porta RTSP e as credenciais estão corretos. Se apenas um canal falhar, confira a imagem dele no próprio DVR.</p>
+    </details>
+    <details>
+      <summary>Buscar gravações antigas por câmera, data e horário</summary>
+      <ol>
+        <li>Abra <b>Gravações</b> e escolha uma câmera, a data e os horários <b>De</b> e <b>Até</b>. Use o relógio do DVR, que pode diferir do relógio do computador no cabeçalho.</li>
+        <li>Clique em <b>Buscar</b>. A consulta lista os arquivos que coincidem com o período. Use <b>Anterior</b> e <b>Próxima</b> para navegar.</li>
+        <li>Confira o início, o fim e o tipo de gravação. <b>Movimento</b> e <b>Contínua</b> vêm dos marcadores do gravador.</li>
+      </ol>
+      <p>Por exemplo, para investigar um evento às 14h35, busque das 14h30 às 14h40. O minuto final é incluído. Um arquivo das 14h às 15h também aparece e será recuperado inteiro. Para atravessar a meia-noite, faça uma busca por dia.</p>
+      <p>Se nada aparecer, confira câmera, data e horário. O sistema consulta o índice disponível e não recupera vídeos apagados ou sobrescritos. Se o acesso for recusado, confira a permissão de reprodução do usuário e a porta DVRIP indicada em <b>Configurar DVR</b>.</p>
+    </details>
+    <details>
+      <summary>Assistir, usar tela cheia e baixar um MP4</summary>
+      <p>Na linha desejada, clique em <b>Assistir</b>. A reprodução progressiva começa quando os primeiros trechos chegam. Use os controles para pausar e avançar pelo conteúdo recebido. Clique em <b>Tela cheia</b> e use <kbd>Esc</kbd> para sair.</p>
+      <p>A barra mede a transferência do DVR. A porcentagem usa o tamanho estimado do arquivo. MiB indica o volume recebido e MiB/s a velocidade média. Sem estimativa, a porcentagem só aparece no fim. Alguns navegadores precisam esperar o MP4 completo.</p>
+      <p>Para salvar sem assistir, escolha <b>Baixar</b>. Ao terminar, o painel inicia o download. Se ele for bloqueado, use <b>Baixar MP4</b>. Esse botão também aparece ao concluir a reprodução progressiva, sem nova transferência do DVR.</p>
+      <p>Os vídeos não têm áudio. Antes de fechar, mudar os filtros ou selecionar outro arquivo, salve o que deseja guardar. A pasta de destino depende do navegador. <b>Cancelar transferência</b> interrompe o recebimento.</p>
+    </details>
+    <details>
+      <summary>Selecionar vários arquivos e controlar a fila de downloads</summary>
+      <ol>
+        <li>Marque os horários desejados. <b>Selecionar página</b> marca ou desmarca a página atual. As escolhas permanecem nas outras páginas. Use <b>Limpar seleção</b> para recomeçar.</li>
+        <li>Confira a quantidade, clique em <b>Baixar selecionados</b> e mantenha a janela aberta. Se o navegador pedir, autorize vários downloads para o painel local.</li>
+        <li>A fila segue a ordem dos horários. A barra geral conta os itens processados, inclusive falhas. A barra individual mostra o arquivo atual.</li>
+        <li>Use <b>Pausar após este arquivo</b> para assistir a outro vídeo entre transferências. Termine ou cancele a transferência individual antes de clicar em <b>Retomar fila</b>.</li>
+      </ol>
+      <p><b>Cancelar fila</b> interrompe o lote. Fechar a janela também cancela a transferência atual. Os itens pendentes e com erro ficam marcados para nova tentativa. Alterar os filtros ou buscar novamente limpa as escolhas.</p>
+      <p><b>Enviado ao navegador</b> indica que o painel entregou o MP4. Confira na lista de downloads se o navegador salvou cada arquivo. Os nomes incluem câmera, data e horário de início.</p>
+    </details>
+    <details>
+      <summary>Resolver transferências lentas, interrompidas ou expiradas</summary>
+      <p>O painel recebe um arquivo por vez. Entre operações, aguarde até quatro segundos para o DVR liberar a sessão anterior. Se outra aba iniciar uma busca, a lista anterior pode expirar. Repita a busca na aba que você pretende usar.</p>
+      <p>O limite por arquivo é de 512 MiB de entrada e 30 minutos de transferência. O servidor espera até 120 segundos por pacote. Se a conexão cair antes do fim, verifique a rede e tente novamente. O painel só oferece o MP4 completo.</p>
+      <p>Reduzir o período da busca facilita localizar um evento, mas não recorta o arquivo. Se ele ultrapassar o limite, procure um arquivo menor que contenha a cena ou consulte as opções de exportação do próprio DVR.</p>
+    </details>
+    <details>
+      <summary>Instalar, iniciar, atualizar e encerrar o sistema</summary>
+      <p>Extraia o ZIP completo em uma pasta pessoal com permissão de escrita. Use Python 3.11 ou superior com venv e pip e acesso à internet durante a instalação. O instalador prepara a pasta <code>.venv</code> e tenta obter uma cópia local do FFmpeg se ele não estiver disponível.</p>
+      <p><b>Linux e BigLinux</b> · Abra o terminal na pasta extraída. Execute <code>bash instalar-linux.sh</code> uma vez. Para abrir o painel, execute <code>bash iniciar-linux.sh</code>.</p>
+      <p><b>Windows 10 ou 11</b> · Dê dois cliques em <code>instalar-windows.cmd</code>. Aguarde a confirmação e, a cada uso, abra <code>iniciar-windows.cmd</code>.</p>
+      <p>Mantenha o terminal aberto e acesse <code>http://127.0.0.1:8787/</code> no mesmo computador. Se a porta estiver ocupada, confira se o painel já está aberto. Para encerrar, termine os downloads e pressione <kbd>Ctrl + C</kbd> no terminal.</p>
+      <p>Para atualizar, pare o servidor, extraia a nova versão em outra pasta e execute o novo instalador. Antes de iniciar, copie apenas o <code>.env</code> anterior para essa pasta se quiser manter as credenciais. Confira a versão em <b>Sobre</b>. Se necessário, recarregue com <kbd>Ctrl + Shift + R</kbd>.</p>
+    </details>
+    <details>
+      <summary>Privacidade, armazenamento e suporte</summary>
+      <p>O painel funciona apenas no computador local e não tem login próprio. Use-o em um computador de confiança. As configurações pertencem à instalação e são compartilhadas por quem usa o mesmo servidor. As credenciais ficam no arquivo <code>.env</code> e podem aparecer nos argumentos do processo FFmpeg. Não compartilhe esse arquivo, a URL completa ou capturas com a senha visível.</p>
+      <p>As gravações contínuas ficam no DVR. O servidor usa memória para a transmissão e a preparação dos arquivos. O navegador pode usar dados temporários. Os MP4 baixados permanecem no computador. O prazo para liberar canais sem uso pode ser ajustado em Sistema.</p>
+      <p>Para informar um problema, abra <b>Sobre</b> e use o e-mail do desenvolvedor. Inclua a versão, câmera, horário e mensagem de erro. Evite enviar imagens particulares ou credenciais.</p>
+    </details>
+  </div>
+</dialog>
