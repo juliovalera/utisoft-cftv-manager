@@ -77,6 +77,25 @@ def run(page):
           }
         }, true);""")
     page.goto("http://127.0.0.1:8787/")
+    card = page.locator("#grid article").first
+    page.click("#onlyCameras")
+    expect(page.locator("header, main section, footer").first).to_be_hidden()
+    card.dblclick()
+    page.wait_for_function("document.fullscreenElement?.classList.contains('zoom')")
+    card.dblclick()
+    page.wait_for_function("!document.fullscreenElement && !document.querySelector('.zoom')")
+    expect(page.locator("footer")).to_be_hidden()
+    page.keyboard.press("Escape")
+    expect(page.locator("footer")).to_be_visible()
+    card.evaluate("c => c.requestFullscreen = () => Promise.reject(new Error())")
+    card.dblclick()
+    expect(page.locator(".zoom")).to_have_count(1)
+    page.keyboard.press("Escape")
+    expect(page.locator(".zoom")).to_have_count(0)
+    card.evaluate("c => delete c.requestFullscreen")
+    page.click("#onlyCameras")
+    page.click("#showMenus")
+    expect(page.locator("footer")).to_be_visible()
     for width in (1366, 360):
         page.set_viewport_size({"width": width, "height": 760})
         page.click("#systemButton")
@@ -88,6 +107,7 @@ def run(page):
             page.click("#saveSystem")
             if total == 32:
                 page.reload()
+                assert not errors, errors
             expect(page.locator("#grid article:visible")).to_have_count(total)
             expect(page.locator("#channel option")).to_have_count(total)
             expect(page.locator("#channel option").last).to_have_text(f"CAM{total:02d}")
@@ -112,6 +132,7 @@ def run(page):
                 page.select_option("#spotlight", "32")
                 check_grid(page)
                 page.reload()
+                assert not errors, errors
                 expect(page.locator("#spotlight")).to_have_value("32")
                 page.select_option("#spotlight", "0")
             if total == 32:
@@ -232,6 +253,6 @@ def run(page):
 if __name__ == "__main__":
     with sync_playwright() as browser_api:
         browser = browser_api.chromium.launch(channel="chrome")
-        run(browser.new_page())
+        run(browser.new_page(service_workers="block"))
         browser.close()
         print("Fila verificada no Chrome")

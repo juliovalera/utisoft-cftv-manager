@@ -4,6 +4,7 @@ RequestExecutionLevel user
 !include "x64.nsh"
 !include "LogicLib.nsh"
 !include "Sections.nsh"
+!include "WordFunc.nsh"
 !define PRODUCT "Utisoft CFTV Manager"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\UtisoftCFTVManager"
 !define STARTKEY "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -85,6 +86,22 @@ Function .onInit
   ${IfNot} ${RunningX64}
     MessageBox MB_ICONSTOP "É necessário Windows de 64 bits."
     Abort
+  ${EndIf}
+  ReadRegStr $0 HKCU "${UNKEY}" "DisplayVersion"
+  ${If} $0 != ""
+  ${AndIf} ${FileExists} "${PY}"
+    ${VersionCompare} "$0" "${VERSION}" $1
+    ${If} $1 == 1
+      MessageBox MB_ICONSTOP "A versão instalada ($0) é mais recente. Instalação cancelada." /SD IDOK
+      Abort
+    ${ElseIf} $1 == 0
+      StrCpy $2 "Reinstalar a versão ${VERSION}?"
+    ${Else}
+      StrCpy $2 "Atualizar da versão $0 para ${VERSION}?"
+    ${EndIf}
+    MessageBox MB_YESNO|MB_ICONQUESTION "$2$\r$\nSua configuração será preservada. Conclua os downloads e feche o painel antes de continuar." /SD IDYES IDYES confirmed
+    Abort
+    confirmed:
   ${EndIf}
   ReadRegStr $0 HKCU "${STARTKEY}" "${PRODUCT}"
   ${If} $0 == '"${PY}" -m app.windows servidor'

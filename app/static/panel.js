@@ -66,6 +66,7 @@ function show(card, state) {
 }
 
 function zoom(card) {
+  if (document.fullscreenElement === card) document.exitFullscreen().catch(() => {});
   enlarged = enlarged ? null : card;
   card.classList.toggle("zoom", !!enlarged);
   const button = card.querySelector(".expand");
@@ -86,6 +87,12 @@ function addCamera(n) {
   button.title = "Ampliar " + name;
   button.setAttribute("aria-label", button.title);
   button.onclick = () => zoom(card);
+  card.ondblclick = event => {
+    if (event.target.closest("button")) return;
+    zoom(card);
+    // A ampliação na janela continua funcionando se o navegador negar a tela cheia.
+    if (enlarged) card.requestFullscreen?.().catch(() => {});
+  };
   card.querySelector(".star").onclick = () => setSpotlight(featured === n ? 0 : n);
   cameras.push(new Camera(card, n));
   if (n === 1) {
@@ -99,8 +106,36 @@ function addCamera(n) {
   grid.append(card);
 }
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && enlarged) zoom(enlarged);
+  if (e.key !== "Escape" || $("dialog[open]")) return;
+  if (enlarged) zoom(enlarged);
+  else if (!showMenus.hidden) showMenus.click();
 });
+document.addEventListener("fullscreenchange", event => {
+  if (!document.fullscreenElement && enlarged === event.target) zoom(enlarged);
+});
+
+const showMenus = $("#showMenus");
+let fadeTimer;
+function revealMenusButton() {
+  showMenus.classList.remove("faded");
+  clearTimeout(fadeTimer);
+  fadeTimer = setTimeout(() => showMenus.classList.add("faded"), 3000);
+}
+$("#onlyCameras").onclick = () => {
+  document.body.classList.add("only-cameras");
+  showMenus.hidden = false;
+  revealMenusButton();
+  document.addEventListener("pointermove", revealMenusButton);
+  document.addEventListener("pointerdown", revealMenusButton);
+};
+showMenus.onclick = () => {
+  document.body.classList.remove("only-cameras");
+  showMenus.hidden = true;
+  clearTimeout(fadeTimer);
+  document.removeEventListener("pointermove", revealMenusButton);
+  document.removeEventListener("pointerdown", revealMenusButton);
+  $("#onlyCameras").focus({preventScroll:true});
+};
 
 function channelList(visible) {
   return visible.length ? "c" + visible.map(camera => camera.number).join(",") : "";

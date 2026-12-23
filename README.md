@@ -106,7 +106,8 @@ O programa cria o arquivo ao salvar. Para configurar manualmente uma instalaçã
 | Grade inicial no computador | 1×1 | 2×1 | 2×2 | 4×2 | 3×3 | 4×4 | 8×4 |
 
 - **Destaque** — clique na estrela ao lado do nome ou escolha uma câmera no seletor **Sem destaque**. A imagem ganha espaço e as demais continuam visíveis. Clique outra vez na estrela para desfazer.
-- **Ampliação** — use o ícone no canto inferior direito e pressione **Esc** para voltar.
+- **Tela cheia** — dê dois cliques na imagem. Repita ou use **Esc** para voltar à grade. O ícone no canto inferior direito amplia dentro da janela, inclusive quando o navegador bloqueia a tela cheia.
+- **Só câmeras** — o botão no rodapé esconde os menus. Mova o ponteiro ou toque na grade para revelar **Mostrar menus**. **Esc** também funciona, primeiro saindo da câmera ampliada e depois restaurando os menus.
 - **Imagem** — **Original** preserva as proporções. **Preencher** pode cortar as bordas. **Esticar** pode deformar objetos.
 - **Desempenho** — experimente uma grade menor e navegue pelas setas inferiores. A última página aproveita o espaço livre. Em telas pequenas, os cartões se reorganizam e pode haver rolagem.
 - **Transmissão** — **Baixa latência** usa WebSocket. **Estável (HLS)** acumula mais vídeo e pode ajudar em redes instáveis. O painel tenta HLS se o modo rápido falhar.
@@ -139,7 +140,7 @@ O servidor trabalha em memória, sem gravação contínua no computador. Os MP4 
 
 ### Atualizar sem perder as credenciais
 
-No Windows, termine os downloads, feche o painel e execute o novo instalador .exe.
+No Windows e no Linux, baixe o novo instalador gráfico e execute-o na mesma conta após terminar os downloads e fechar o painel. Ele identifica a versão instalada, preserva o arquivo `.env` e mantém a opção de início automático se você não a alterar. Não é preciso desinstalar antes. O programa não busca atualizações pela internet sozinho.
 
 No Linux, termine os downloads e execute o novo instalador gráfico. Ele preserva a configuração da instalação gráfica anterior. Se estiver migrando do antigo ZIP de código-fonte, encerre a instância anterior. Antes de abrir o monitor pela primeira vez, copie somente o arquivo `.env` para a pasta privada da instalação ou configure o DVR novamente. Confira a versão em **Sobre**.
 

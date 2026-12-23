@@ -72,3 +72,17 @@ def test_launch(paths, monkeypatch, running):
     assert popen.call_args.args[0] == ["xdg-open", "http://127.0.0.1:8787/"]
     if not running:
         assert popen.call_args_list[0].args[0] == linux.command("servidor")
+
+
+def test_update_and_downgrade(paths, monkeypatch):
+    monkeypatch.setattr(linux, "trash", Mock())
+    version = paths / "version.json"
+    version.write_text('{"version":"1.0.9"}')
+    linux.install(True, paths)
+    version.write_text('{"version":"1.0.13"}')
+    linux.install(True, paths)
+    assert linux.package_version(linux.PROGRAM) == "1.0.13"
+    version.write_text('{"version":"1.0.12"}')
+    with pytest.raises(RuntimeError, match="mais recente"):
+        linux.install(True, paths)
+    assert linux.package_version(linux.PROGRAM) == "1.0.13"

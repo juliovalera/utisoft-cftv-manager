@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import signal
@@ -149,11 +150,24 @@ def trash(paths):
         subprocess.run(["gio", "trash", *paths], check=True)
 
 
+def package_version(folder):
+    try:
+        value = json.loads((folder / "version.json").read_bytes())["version"]
+        if isinstance(value, str) and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", value):
+            return value
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
 def install(automatic, source=ROOT):
     if not (source / ".pacote-linux").is_file() or (source / ".env").exists():
         raise RuntimeError("Use o instalador Linux .run da página de versões.")
     links = shortcuts()
     check_paths(links)
+    current, incoming = package_version(PROGRAM), package_version(source)
+    if current and incoming and tuple(map(int, current.split("."))) > tuple(map(int, incoming.split("."))):
+        raise RuntimeError(f"A versão instalada ({current}) é mais recente. Instalação cancelada.")
     if not shutil.which("xdg-open") or not shutil.which("gio"):
         raise RuntimeError("O ambiente gráfico precisa de xdg-open e gio.")
     BASE.mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -231,6 +245,12 @@ def wizard(remove=False):
             "Sua configuração e os vídeos baixados serão preservados." if remove else
             "Instale o programa para sua conta com atalhos na Área de Trabalho e no menu de aplicativos. "
             "Se necessário, o instalador baixará o FFmpeg.")
+    action = "Desinstalar" if remove else "Instalar"
+    current = package_version(PROGRAM)
+    if not remove and current:
+        action = "Reinstalar" if version == current else "Atualizar"
+        text = (f"Versão {current} encontrada. Conclua os downloads e feche o painel. "
+                "Sua configuração e os vídeos baixados serão preservados.")
     label(text)
     automatic = tk.BooleanVar(value=owned(AUTO) and "Hidden=true" not in AUTO.read_text())
     if not remove:
@@ -244,7 +264,7 @@ def wizard(remove=False):
     actions.pack(fill="x")
     cancel = tk.Button(actions, text="Cancelar", command=window.destroy, padx=12, pady=6)
     cancel.pack(side="left")
-    ok = tk.Button(actions, text="Desinstalar" if remove else "Instalar", padx=16, pady=6,
+    ok = tk.Button(actions, text=action, padx=16, pady=6,
                    bg="#45e2bf", fg="#062320", default="active")
     ok.pack(side="right")
     errors = []
