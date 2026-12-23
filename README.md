@@ -107,7 +107,7 @@ O programa cria o arquivo ao salvar. Para configurar manualmente uma instalaçã
 
 - **Destaque** — clique na estrela ao lado do nome ou escolha uma câmera no seletor **Sem destaque**. A imagem ganha espaço e as demais continuam visíveis. Clique outra vez na estrela para desfazer.
 - **Tela cheia** — dê dois cliques na imagem. Repita ou use **Esc** para voltar à grade. O ícone no canto inferior direito amplia dentro da janela, inclusive quando o navegador bloqueia a tela cheia.
-- **Só câmeras** — o botão no rodapé esconde os menus. Mova o ponteiro ou toque na grade para revelar **Mostrar menus**. **Esc** também funciona, primeiro saindo da câmera ampliada e depois restaurando os menus.
+- **Só câmeras** — o botão no rodapé abre a grade em tela cheia e oculta os menus. Dois cliques ampliam a câmera e outros dois voltam à grade sem sair da tela cheia. Use **Esc** ou mova o ponteiro e clique em **Mostrar menus** para sair. Se o navegador bloquear a tela cheia, os menus continuam ocultos e você pode tentar **F11** no computador.
 - **Imagem** — **Original** preserva as proporções. **Preencher** pode cortar as bordas. **Esticar** pode deformar objetos.
 - **Desempenho** — experimente uma grade menor e navegue pelas setas inferiores. A última página aproveita o espaço livre. Em telas pequenas, os cartões se reorganizam e pode haver rolagem.
 - **Transmissão** — **Baixa latência** usa WebSocket. **Estável (HLS)** acumula mais vídeo e pode ajudar em redes instáveis. O painel tenta HLS se o modo rápido falhar.

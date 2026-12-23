@@ -91,7 +91,7 @@ function addCamera(n) {
     if (event.target.closest("button")) return;
     zoom(card);
     // A ampliação na janela continua funcionando se o navegador negar a tela cheia.
-    if (enlarged) card.requestFullscreen?.().catch(() => {});
+    if (enlarged && !document.fullscreenElement) card.requestFullscreen?.().catch(() => {});
   };
   card.querySelector(".star").onclick = () => setSpotlight(featured === n ? 0 : n);
   cameras.push(new Camera(card, n));
@@ -111,7 +111,13 @@ document.addEventListener("keydown", e => {
   else if (!showMenus.hidden) showMenus.click();
 });
 document.addEventListener("fullscreenchange", event => {
-  if (!document.fullscreenElement && enlarged === event.target) zoom(enlarged);
+  if (document.fullscreenElement) return;
+  if (event.target === document.documentElement && !showMenus.hidden) {
+    if (enlarged) zoom(enlarged);
+    showMenus.click();
+  } else if (enlarged === event.target) {
+    zoom(enlarged);
+  }
 });
 
 const showMenus = $("#showMenus");
@@ -122,6 +128,9 @@ function revealMenusButton() {
   fadeTimer = setTimeout(() => showMenus.classList.add("faded"), 3000);
 }
 $("#onlyCameras").onclick = () => {
+  // O elemento raiz inclui a grade, os diálogos e o botão de retorno.
+  // Se a tela cheia for bloqueada, os menus continuam ocultos na janela.
+  document.documentElement.requestFullscreen?.({navigationUI:"hide"}).catch(() => {});
   document.body.classList.add("only-cameras");
   showMenus.hidden = false;
   revealMenusButton();
@@ -129,6 +138,9 @@ $("#onlyCameras").onclick = () => {
   document.addEventListener("pointerdown", revealMenusButton);
 };
 showMenus.onclick = () => {
+  if (document.fullscreenElement === document.documentElement) {
+    document.exitFullscreen().catch(() => {});
+  }
   document.body.classList.remove("only-cameras");
   showMenus.hidden = true;
   clearTimeout(fadeTimer);
