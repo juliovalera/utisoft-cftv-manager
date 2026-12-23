@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 COMMON = (
     "README.md .env.example requirements.txt version.json "
-    "app/__init__.py app/autostart.py app/windows.py app/archive.py app/config.py app/dvrip.py app/install.py "
+    "app/__init__.py app/autostart.py app/linux.py app/launcher.py app/windows.py app/archive.py app/config.py app/dvrip.py app/install.py "
     "app/main.py app/realtime.py app/setup.py app/stream.py app/version.py "
     "app/static/install.js app/static/manifest.webmanifest app/static/sw.js "
     "app/static/utisoft.ico app/static/utisoft-192.png app/static/utisoft-512.png "
@@ -21,10 +21,10 @@ SCRIPTS = {
     "windows": ["instalar-windows.cmd", "iniciar-windows.cmd"],
 }
 SOURCE = COMMON + SCRIPTS["linux"] + SCRIPTS["windows"] + (
-    "tools/instalacao.yml.example tools/build_windows.py tools/windows.nsi tools/windows-wheels.txt .gitattributes .gitignore requirements-dev.txt tools/package.py "
+    "tools/instalacao.yml.example tools/build_linux.py tools/linux-wheels.txt tools/build_windows.py tools/windows.nsi tools/windows-wheels.txt .gitattributes .gitignore requirements-dev.txt tools/package.py "
     "tests/test_setup.py tests/test_archive.py tests/queue_browser.py "
     "tests/test_manager.py tests/test_realtime.py tests/test_version.py "
-    "tests/test_background.py tests/test_install.py"
+    "tests/test_background.py tests/test_install.py tests/test_linux.py"
 ).split()
 
 

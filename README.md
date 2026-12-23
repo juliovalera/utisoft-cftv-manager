@@ -41,27 +41,22 @@ O programa é instalado para a conta atual em `%LOCALAPPDATA%\Programs\Utisoft C
 
 Para desinstalar, use **Configurações → Aplicativos** no Windows. O desinstalador preserva o arquivo local de credenciais. O instalador ainda não tem assinatura digital.
 
-### Linux e BigLinux
+### Linux e BigLinux de 64 bits
 
-Baixe o ZIP do Linux e extraia a pasta inteira. Use Python 3.11 ou superior com venv e pip, um navegador com H.264 e internet durante a instalação. O instalador prepara a pasta `.venv` e procura o FFmpeg. Se necessário, tenta instalar uma cópia local por meio de imageio-ffmpeg.
+1. Baixe o [ZIP do Linux x86-64](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-linux.zip) e extraia o arquivo **Instalar Utisoft CFTV Manager.run**. O programa inclui o Python portátil. Se necessário, o instalador baixa o FFmpeg.
+2. Abra o arquivo com dois cliques e escolha **Executar**. Se o gerenciador de arquivos abrir um editor, clique com o botão direito no arquivo e habilite **Permitir execução** em **Propriedades → Permissões**.
+3. Marque **Iniciar o servidor ao entrar na sessão** se desejar. Clique em **Instalar** e depois em **Abrir monitor**.
+4. Para voltar ao painel, abra **Utisoft CFTV Manager (Linux)** na Área de Trabalho ou no menu de aplicativos. O atalho inicia o servidor se necessário e abre a grade no navegador padrão. A opção de início automático é facultativa.
 
-Abra o terminal na pasta extraída e execute o instalador.
+Use uma sessão gráfica com X11 ou XWayland, glibc 2.28 ou superior, xdg-open e gio. A instalação é feita para a conta atual, sem sudo. Os ambientes que não exibem ícones na Área de Trabalho ainda oferecem o atalho no menu de aplicativos.
 
-```bash
-bash instalar-linux.sh
-```
+A instalação fica em `~/.local/share/utisoft-cftv-manager` ou no diretório definido por `XDG_DATA_HOME`. Os dados do DVR permanecem no arquivo privado `.env` ao lado da pasta `programa`. O início automático usa a pasta de configuração da sessão, normalmente `~/.config/autostart`.
 
-Digite **S** para iniciar automaticamente no próximo login, **N** para desativar ou **Enter** para manter a preferência. O atalho de sessão fica em `~/.config/autostart/utisoft-cftv-manager.desktop` ou no diretório equivalente de `XDG_CONFIG_HOME`.
-
-Para iniciar manualmente, execute o comando abaixo e mantenha o terminal aberto.
-
-```bash
-bash iniciar-linux.sh
-```
+**Para desinstalar**, termine os downloads, abra **Desinstalar Utisoft CFTV Manager** no menu de aplicativos e confirme. O programa e os atalhos vão para a lixeira. A configuração do DVR e os vídeos baixados são preservados.
 
 ### Instalar o aplicativo no navegador (opcional)
 
-1. No Windows, abra o atalho da Área de Trabalho. No Linux, inicie o servidor manualmente ou entre novamente na sessão após ativar o início automático.
+1. No Windows, abra o atalho da Área de Trabalho. No Linux, abra **Utisoft CFTV Manager (Linux)**.
 2. Abra **[http://127.0.0.1:8787/](http://127.0.0.1:8787/)** no Chrome ou Edge do computador. O endereço do DVR será informado dentro do formulário.
 3. Quando aparecer **Instalar aplicativo**, clique e confirme no navegador. Se escolher **Agora não**, a opção continua disponível em **Sistema** enquanto o navegador oferecer a instalação. Também é possível verificar o menu do navegador.
 4. Use o ícone **Utisoft CFTV Manager** no menu de aplicativos para abrir o monitor em janela própria. O navegador controla a disponibilidade do convite e a criação dos atalhos.
@@ -146,11 +141,11 @@ O servidor trabalha em memória, sem gravação contínua no computador. Os MP4 
 
 No Windows, termine os downloads, feche o painel e execute o novo instalador .exe.
 
-No Linux, termine os downloads. Se iniciou pelo terminal, encerre o servidor. Extraia a nova versão em outra pasta e execute o instalador correspondente. Se usa o início automático, escolha **S** na nova pasta para atualizar o destino. Antes de iniciar, copie somente o arquivo `.env` da instalação anterior para a nova pasta, se quiser manter os dados de acesso. Se o servidor anterior foi iniciado automaticamente, saia da sessão do computador e entre novamente. Confirme a versão em **Sobre**. Use **Ctrl + Shift + R** para atualizar a página se necessário.
+No Linux, termine os downloads e execute o novo instalador gráfico. Ele preserva a configuração da instalação gráfica anterior. Se estiver migrando do antigo ZIP de código-fonte, encerre a instância anterior. Antes de abrir o monitor pela primeira vez, copie somente o arquivo `.env` para a pasta privada da instalação ou configure o DVR novamente. Confira a versão em **Sobre**.
 
 ## Desenvolvimento
 
-A partir do código-fonte, use Python 3.11 ou superior e execute o instalador da plataforma. No Windows, use `instalar-windows.cmd` e `iniciar-windows.cmd` para desenvolvimento. Use o Python do ambiente local para instalar os pacotes de teste e executar a suíte sem um DVR.
+A partir do código-fonte, use Python 3.11 ou superior e execute o instalador da plataforma. No Linux, use `bash instalar-linux.sh` e `bash iniciar-linux.sh`. No Windows, use `instalar-windows.cmd` e `iniciar-windows.cmd` para desenvolvimento. Use o Python do ambiente local para instalar os pacotes de teste e executar a suíte sem um DVR.
 
 ```bash
 # Linux
@@ -164,7 +159,7 @@ A partir do código-fonte, use Python 3.11 ou superior e execute o instalador da
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-O teste opcional `tests/queue_browser.py` usa Playwright e Google Chrome, com dados simulados. Para gerar os ZIPs e as somas SHA-256 em `dist/`, execute `python -m app.version` e depois `python tools/package.py` com o Python do ambiente. O empacotador usa uma lista explícita de arquivos. Para gerar o instalador Windows x64, execute `python tools/build_windows.py` no Linux com NSIS 3.11 e acesso à internet. A compilação verifica o Python embarcado e as dependências de `tools/windows-wheels.txt` por SHA-256.
+O teste opcional `tests/queue_browser.py` usa Playwright e Google Chrome, com dados simulados. Para gerar os ZIPs do código-fonte e as somas SHA-256 em `dist/`, execute `python -m app.version` e depois `python tools/package.py` com o Python do ambiente. O empacotador usa uma lista explícita de arquivos. Para gerar o instalador gráfico Linux, execute `python tools/build_linux.py` com Python 3.12 ou superior. A compilação verifica o Python portátil da Astral e os pacotes de `tools/linux-wheels.txt`. Para gerar o instalador Windows x64, execute `python tools/build_windows.py` no Linux com NSIS 3.11 e acesso à internet. A compilação verifica o Python embarcado e as dependências de `tools/windows-wheels.txt` por SHA-256.
 
 O servidor combina FastAPI, Uvicorn, FFmpeg e hls.js Light 1.6.13. A [licença do hls.js](app/static/vendor/LICENSE) acompanha a biblioteca. O painel e a Ajuda funcionam sem CDN. Mudanças no código da aplicação, nos recursos estáticos e nas dependências principais incrementam a versão em `version.json` na próxima verificação. Atualize a Ajuda e inclua o registro de versão em cada distribuição.
 

@@ -114,7 +114,8 @@ def test_windows_shortcut_rejects_foreign_server(monkeypatch):
     client = Mock()
     client.getresponse.return_value.status = 200
     client.getresponse.return_value.read.return_value = b"other app"
-    monkeypatch.setattr(windows.http.client, "HTTPConnection", Mock(return_value=client))
+    from app import launcher
+    monkeypatch.setattr(launcher.http.client, "HTTPConnection", Mock(return_value=client))
     with pytest.raises(RuntimeError, match="8787"):
         windows.launch()
     client.close.assert_called_once()

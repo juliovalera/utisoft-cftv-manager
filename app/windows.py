@@ -2,7 +2,6 @@
 import asyncio
 import ctypes
 import hashlib
-import http.client
 import io
 import os
 import subprocess
@@ -12,9 +11,9 @@ from urllib.request import urlopen
 from zipfile import ZipFile
 
 from .config import HOST, PORT, ROOT
+from .launcher import URL, ready
 
 NAME = "Utisoft CFTV Manager"
-URL = f"http://{HOST}:{PORT}/"
 WHEEL = ("https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/"
          "imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl")
 WHEEL_SHA = "c5d528e1daa9c17c71d7a600c31e1a0983ca739a20dd014159b2b7431b0b1ea7"
@@ -38,22 +37,6 @@ def prepare():
         temporary.replace(FFMPEG)
     check_ffmpeg(str(FFMPEG))
     create_app(Config())
-
-
-def ready():
-    client = http.client.HTTPConnection(HOST, PORT, timeout=4)
-    try:
-        client.request("GET", "/api/saude")
-        response = client.getresponse()
-        if response.status != 200 or response.read(100) != b"utisoft-cftv-manager":
-            raise RuntimeError("A porta 8787 está ocupada. Encerre a versão anterior ou o outro programa.")
-        return True
-    except ConnectionRefusedError:
-        return False
-    except (OSError, http.client.HTTPException):
-        raise RuntimeError("O servidor na porta 8787 não respondeu. Tente novamente.") from None
-    finally:
-        client.close()
 
 
 def launch():
