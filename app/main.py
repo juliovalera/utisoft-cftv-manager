@@ -56,6 +56,11 @@ def create_app(config=None, env_path=ROOT / ".env"):
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[HOST])
     app.mount("/static", StaticFiles(directory=STATIC))
 
+    @app.get("/api/saude")
+    async def health():
+        return Response("utisoft-cftv-manager", media_type="text/plain",
+                        headers={"Cache-Control": "no-store"})
+
     @app.get("/sw.js")
     async def worker():
         return Response((STATIC / "sw.js").read_bytes(), media_type="text/javascript",

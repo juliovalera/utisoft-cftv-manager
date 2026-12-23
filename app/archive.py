@@ -6,7 +6,7 @@ from datetime import datetime
 
 from fastapi import HTTPException, Request, Response
 
-from .config import MAX_CHANNELS
+from .config import FFMPEG_OPTIONS, MAX_CHANNELS
 from .dvrip import DVRFailure, Frames, STAMP, connect
 
 LIMIT = 512 * 1024 * 1024
@@ -58,7 +58,7 @@ async def convert(config, recording, progress):
                                 "frag_keyframe+empty_moov+default_base_moof",
                                 "-flush_packets", "1", "-f", "mp4", "pipe:1",
                                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
-                                stderr=asyncio.subprocess.DEVNULL)
+                                stderr=asyncio.subprocess.DEVNULL, **FFMPEG_OPTIONS)
                             output = asyncio.create_task(collect_mp4(process.stdout, progress))
                         process.stdin.write(frame)
                         await process.stdin.drain()

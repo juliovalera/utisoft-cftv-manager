@@ -3,7 +3,7 @@ from contextlib import suppress
 from ipaddress import IPv4Address
 from urllib.parse import quote
 
-from .config import Config, DEFAULT_DVRIP, NETWORKS, is_domain, parse_port
+from .config import FFMPEG_OPTIONS, Config, DEFAULT_DVRIP, NETWORKS, is_domain, parse_port
 
 def candidate(data, ffmpeg, default_dvrip=DEFAULT_DVRIP):
     if not isinstance(data, dict):
@@ -46,7 +46,7 @@ async def preview(config):
         "-timeout", "8000000", "-i", config.url, "-map", "0:v:0", "-an",
         "-frames:v", "1", "-vf", "scale=640:-2", "-c:v", "mjpeg",
         "-f", "image2pipe", "pipe:1",
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL,
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, **FFMPEG_OPTIONS,
     )
     try:
         frame, _ = await asyncio.wait_for(process.communicate(), timeout=15)

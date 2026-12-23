@@ -83,3 +83,38 @@ def test_installable_assets():
         image = (ROOT / "app" / icon["src"].lstrip("/")).read_bytes()
         w, h = struct.unpack(">II", image[16:24])
         assert icon["sizes"] == f"{w}x{h}"
+
+
+@pytest.mark.parametrize("already_running", [True, False])
+def test_windows_shortcut(monkeypatch, already_running):
+    from unittest.mock import Mock
+    from app import windows
+
+    probe = Mock(side_effect=[True] if already_running else [False, False, True])
+    start = Mock()
+    browser = Mock()
+    monkeypatch.setattr(windows, "ready", probe)
+    monkeypatch.setattr(windows.subprocess, "Popen", start)
+    monkeypatch.setattr(windows.os, "startfile", browser, raising=False)
+    monkeypatch.setattr(windows.time, "sleep", lambda _: None)
+    windows.launch()
+    browser.assert_called_once_with("http://127.0.0.1:8787/")
+    if already_running:
+        start.assert_not_called()
+    else:
+        start.assert_called_once()
+        assert start.call_args.args[0][-3:] == ["-m", "app.windows", "servidor"]
+        assert probe.call_count == 3
+
+
+def test_windows_shortcut_rejects_foreign_server(monkeypatch):
+    from unittest.mock import Mock
+    from app import windows
+
+    client = Mock()
+    client.getresponse.return_value.status = 200
+    client.getresponse.return_value.read.return_value = b"other app"
+    monkeypatch.setattr(windows.http.client, "HTTPConnection", Mock(return_value=client))
+    with pytest.raises(RuntimeError, match="8787"):
+        windows.launch()
+    client.close.assert_called_once()

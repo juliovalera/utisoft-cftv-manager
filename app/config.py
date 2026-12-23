@@ -1,6 +1,7 @@
 import asyncio
 import re
 import socket
+import subprocess
 from dataclasses import dataclass, field, replace
 from ipaddress import IPv4Address, IPv4Network
 from pathlib import Path
@@ -12,6 +13,7 @@ from dotenv.main import rewrite
 from dotenv.parser import parse_stream
 
 ROOT = Path(__file__).resolve().parent.parent
+FFMPEG_OPTIONS = {"creationflags": getattr(subprocess, "CREATE_NO_WINDOW", 0)}
 HOST = "127.0.0.1"
 PORT = 8787
 DEFAULT_DVRIP = 34567
@@ -52,6 +54,9 @@ class Config:
         except ValueError:
             port = 0  # Permite corrigir o campo sem interromper o vídeo ao vivo.
         binary = values.get("FFMPEG_BIN") or "ffmpeg"
+        bundled = ROOT / "runtime/ffmpeg.exe"
+        if binary == "ffmpeg" and bundled.is_file():
+            binary = str(bundled)
         if binary == "ffmpeg" and not which(binary):
             try:
                 from imageio_ffmpeg import get_ffmpeg_exe

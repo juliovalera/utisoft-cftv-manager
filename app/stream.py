@@ -4,7 +4,7 @@ import time
 from collections import OrderedDict
 from contextlib import suppress
 
-from .config import Config, DomainError, HOST, PORT
+from .config import FFMPEG_OPTIONS, Config, DomainError, HOST, PORT
 from .realtime import Broadcast
 
 
@@ -71,7 +71,7 @@ class Stream:
                     args = command(await self.config.resolved(), self.token)
                     output = asyncio.subprocess.PIPE if "pipe:1" in args else asyncio.subprocess.DEVNULL
                     self.process = await asyncio.create_subprocess_exec(
-                        *args, stdout=output, stderr=asyncio.subprocess.DEVNULL,
+                        *args, stdout=output, stderr=asyncio.subprocess.DEVNULL, **FFMPEG_OPTIONS,
                     )
                     if output == asyncio.subprocess.PIPE:
                         self.reader = asyncio.create_task(self.broadcast.read(self.process.stdout))

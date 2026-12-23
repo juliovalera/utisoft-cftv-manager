@@ -157,6 +157,9 @@ article.featured{order:-1;border-color:var(--mint)}
 #about dd{margin:3px 0 0}
 #developer{font-size:18px;font-weight:600}
 #about a{color:var(--mint)}
+#about .dedication{margin-top:14px;padding:14px 16px;border-left:3px solid var(--mint);border-radius:0 8px 8px 0;background:#14282e}
+#about .dedication h3{margin:0;color:var(--mint);font-size:15px}
+#about .dedication p{margin:6px 0 0;color:#d6e4e9}
 #about button{background:var(--mint);color:#062320;padding:10px 20px}
 @media(max-width:1040px){.tools time{display:none}}
 @media(max-width:400px){.tools button{gap:4px}.tools button svg{display:none}}

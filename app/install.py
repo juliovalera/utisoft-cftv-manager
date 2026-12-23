@@ -55,6 +55,9 @@ def install():
         probe.check_returncode()
     subprocess.run(run + ["pip", "--disable-pip-version-check", "check"], check=True)
     subprocess.run(run + ["app.install", "--verificar"], check=True)
+    if WINDOWS:
+        subprocess.run(run + ["app.windows", "atalhos"], check=True)
+        print("Abra o Utisoft CFTV Manager pelo ícone da Área de Trabalho.")
     if sys.stdin.isatty():
         print("Iniciar o servidor automaticamente ao entrar na sua conta?")
         print("A opção vale para este usuário e passa a valer no próximo login.")

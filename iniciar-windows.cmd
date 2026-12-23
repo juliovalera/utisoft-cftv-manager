@@ -6,9 +6,4 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-echo Assim que o servidor iniciar, abra http://127.0.0.1:8787/ neste computador.
-".venv\Scripts\python.exe" -m app.main
-if errorlevel 1 (
-  pause
-  exit /b 1
-)
+start "" ".venv\Scripts\pythonw.exe" -m app.windows abrir

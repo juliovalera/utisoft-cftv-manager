@@ -14,6 +14,7 @@ def test_panel():
         transport = httpx.ASGITransport(app=create_app(Config()))
         async with httpx.AsyncClient(transport=transport, base_url="http://127.0.0.1:8787") as client:
             assert "Utisoft CFTV Manager" in (await client.get("/")).text
+            assert (await client.get("/api/saude")).text == "utisoft-cftv-manager"
             assert (await client.get("/.env")).status_code == 404
             assert (await client.get("/hls/live.m3u8")).status_code == 404
             assert (await client.put("/entrada/falso/live.m3u8")).status_code == 404

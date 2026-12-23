@@ -163,6 +163,8 @@ def run(page):
         expect(about).to_be_visible()
         expect(about.locator("#version")).to_have_text(VERSION)
         expect(about.locator("#developer")).to_have_text("Júlio César Valera")
+        expect(about.get_by_role("heading", name="À minha esposa, Giselle")).to_be_visible()
+        expect(about.locator(".dedication p")).to_contain_text("Obrigado por acreditar em mim")
         expect(about.get_by_text("Professor de matemática, programação e robótica")).to_be_visible()
         email = about.get_by_role("link", name="julio@projetos.tec.br")
         expect(email).to_have_attribute("href", "mailto:julio@projetos.tec.br")

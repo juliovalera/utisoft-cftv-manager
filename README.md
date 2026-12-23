@@ -6,7 +6,7 @@
 
 **Acompanhe as câmeras ao vivo e encontre gravações no DVR pelo navegador.**
 
-[**Baixar para Linux**](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-linux.zip) &nbsp; · &nbsp; [**Baixar para Windows 10 e 11**](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-windows.zip)
+[**Baixar para Linux**](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-linux.zip) &nbsp; · &nbsp; [**Baixar para Windows 10 e 11**](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-windows-x64.exe)
 
 [Instalação](#instalação) · [Primeira câmera](#primeira-câmera) · [Monitoramento](#monitoramento) · [Gravações](#gravações) · [Dúvidas](#dúvidas) · [Desenvolvimento](#desenvolvimento)
 
@@ -29,42 +29,39 @@ O **Utisoft CFTV Manager** conecta um computador a um gravador compatível por I
 
 ## Instalação
 
-### Antes de começar
+### Windows 10 e 11 de 64 bits
 
-- Use [Python 3.11 ou superior](https://www.python.org/downloads/) com **venv** e **pip**, um navegador atualizado com suporte a H.264 e uma conexão com a internet para instalar as dependências.
-- O instalador procura o [FFmpeg](https://ffmpeg.org/download.html) no computador. Se não o encontrar, tenta obter um executável no ambiente local por meio de **imageio-ffmpeg**. Se não houver pacote compatível, instale o FFmpeg separadamente.
-- Baixe o ZIP do seu sistema nos botões acima ou na [página de versões](https://github.com/juliovalera/utisoft-cftv-manager/releases). **Extraia a pasta inteira** em um local pessoal onde possa gravar arquivos. Evite abrir o instalador dentro do ZIP.
-- A instalação cria uma pasta oculta chamada `.venv` junto ao aplicativo. Dispensa permissões de administrador, serviços permanentes, Docker, WSL e Shinobi.
+1. Baixe o [instalador para Windows x64](https://github.com/juliovalera/utisoft-cftv-manager/releases/latest/download/Utisoft-CFTV-Manager-windows-x64.exe) e abra o arquivo **.exe**. O instalador inclui o Python e baixa o FFmpeg na primeira instalação. Mantenha o computador conectado à internet até concluir.
+2. Clique em **Instalar**. A opção **Iniciar o servidor ao entrar no Windows** é facultativa. Na última tela, mantenha **Abrir o monitor agora** marcado e clique em **Concluir**.
+3. Nas próximas vezes, dê dois cliques em **Utisoft CFTV Manager** na Área de Trabalho ou procure o nome no menu Iniciar. O atalho inicia o servidor se necessário, aguarda a resposta e abre a grade no navegador padrão. Use um navegador atualizado com suporte a H.264.
+
+O programa é instalado para a conta atual em `%LOCALAPPDATA%\Programs\Utisoft CFTV Manager`. Dispensa terminal, instalação separada do Python e instalação pelo navegador. Fechar o navegador mantém o servidor local disponível até o fim da sessão.
+
+**Já usava o ZIP antigo?** Encerre o servidor antigo com **Ctrl + C** se ele estiver no terminal. Se ativou o início automático antigo, desative-o pelo instalador anterior e entre novamente na conta antes de usar o novo atalho. Para manter as credenciais, desmarque **Abrir o monitor agora**, copie apenas o arquivo `.env` antigo para a nova pasta antes da primeira abertura ou configure o DVR pelo painel. As atualizações pelo novo instalador preservam o `.env` da pasta instalada.
+
+Para desinstalar, use **Configurações → Aplicativos** no Windows. O desinstalador preserva o arquivo local de credenciais. O instalador ainda não tem assinatura digital.
 
 ### Linux e BigLinux
 
-Abra a pasta extraída no gerenciador de arquivos. Clique com o botão direito em um espaço vazio e escolha **Abrir terminal aqui**. Na primeira vez, execute o instalador e aguarde a confirmação.
+Baixe o ZIP do Linux e extraia a pasta inteira. Use Python 3.11 ou superior com venv e pip, um navegador com H.264 e internet durante a instalação. O instalador prepara a pasta `.venv` e procura o FFmpeg. Se necessário, tenta instalar uma cópia local por meio de imageio-ffmpeg.
+
+Abra o terminal na pasta extraída e execute o instalador.
 
 ```bash
 bash instalar-linux.sh
 ```
 
-Para iniciar manualmente na sessão atual, execute o comando abaixo na mesma pasta.
+Digite **S** para iniciar automaticamente no próximo login, **N** para desativar ou **Enter** para manter a preferência. O atalho de sessão fica em `~/.config/autostart/utisoft-cftv-manager.desktop` ou no diretório equivalente de `XDG_CONFIG_HOME`.
+
+Para iniciar manualmente, execute o comando abaixo e mantenha o terminal aberto.
 
 ```bash
 bash iniciar-linux.sh
 ```
 
-### Windows 10 e 11
+### Instalar o aplicativo no navegador (opcional)
 
-1. Se ainda precisar instalar o Python, habilite o comando `python` no PATH ou o inicializador `py`.
-2. Abra a pasta extraída e dê dois cliques em **instalar-windows.cmd**. Aguarde a mensagem de instalação concluída.
-3. Para iniciar manualmente na sessão atual, dê dois cliques em **iniciar-windows.cmd**.
-
-### Iniciar com o computador
-
-No fim da instalação, digite **S** e pressione Enter para iniciar o servidor em segundo plano ao entrar na sua conta. **N** desativa o início automático e **Enter** mantém a escolha atual. A alteração vale no próximo login. Para mudar de ideia, execute novamente o instalador.
-
-No Linux, o programa usa um atalho de sessão em `~/.config/autostart/utisoft-cftv-manager.desktop` ou no diretório equivalente de `XDG_CONFIG_HOME`. No Windows, usa a entrada **Utisoft CFTV Manager** em `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`. O servidor fica restrito ao computador e abre as transmissões sob demanda. Mantenha a pasta instalada no mesmo local.
-
-### Instalar o aplicativo no navegador
-
-1. Na primeira utilização, inicie o servidor manualmente ou encerre a sessão e entre novamente após ativar o início automático.
+1. No Windows, abra o atalho da Área de Trabalho. No Linux, inicie o servidor manualmente ou entre novamente na sessão após ativar o início automático.
 2. Abra **[http://127.0.0.1:8787/](http://127.0.0.1:8787/)** no Chrome ou Edge do computador. O endereço do DVR será informado dentro do formulário.
 3. Quando aparecer **Instalar aplicativo**, clique e confirme no navegador. Se escolher **Agora não**, a opção continua disponível em **Sistema** enquanto o navegador oferecer a instalação. Também é possível verificar o menu do navegador.
 4. Use o ícone **Utisoft CFTV Manager** no menu de aplicativos para abrir o monitor em janela própria. O navegador controla a disponibilidade do convite e a criação dos atalhos.
@@ -138,7 +135,7 @@ O servidor trabalha em memória, sem gravação contínua no computador. Os MP4 
 
 | Sintoma | O que conferir |
 | --- | --- |
-| O instalador não encontra o Python | Confira a versão com `python3 --version` no Linux ou `py -3 --version` no Windows. Verifique venv e pip. |
+| A preparação do FFmpeg falhou no Windows | Verifique o acesso a `files.pythonhosted.org` e execute o instalador novamente. |
 | O painel não abre | Mantenha o terminal aberto. Confira se já existe outra instância na porta 8787. |
 | A câmera ficou pendente ou offline | Confira rede, credenciais, porta RTSP e suporte a H.264. Use **Tentar novamente**. |
 | A imagem ao vivo funciona, mas a busca falha | Confira a porta DVRIP, o horário do DVR e a permissão de reprodução da conta. |
@@ -147,11 +144,13 @@ O servidor trabalha em memória, sem gravação contínua no computador. Os MP4 
 
 ### Atualizar sem perder as credenciais
 
-Termine os downloads. Se iniciou pelo terminal, encerre o servidor. Extraia a nova versão em outra pasta e execute o instalador correspondente. Se usa o início automático, escolha **S** na nova pasta para atualizar o destino. Antes de iniciar, copie somente o arquivo `.env` da instalação anterior para a nova pasta, se quiser manter os dados de acesso. Se o servidor anterior foi iniciado automaticamente, saia da sessão do computador e entre novamente. Confirme a versão em **Sobre**. Use **Ctrl + Shift + R** para atualizar a página se necessário.
+No Windows, termine os downloads, feche o painel e execute o novo instalador .exe.
+
+No Linux, termine os downloads. Se iniciou pelo terminal, encerre o servidor. Extraia a nova versão em outra pasta e execute o instalador correspondente. Se usa o início automático, escolha **S** na nova pasta para atualizar o destino. Antes de iniciar, copie somente o arquivo `.env` da instalação anterior para a nova pasta, se quiser manter os dados de acesso. Se o servidor anterior foi iniciado automaticamente, saia da sessão do computador e entre novamente. Confirme a versão em **Sobre**. Use **Ctrl + Shift + R** para atualizar a página se necessário.
 
 ## Desenvolvimento
 
-A partir do código-fonte, execute o instalador da plataforma. Use o Python do ambiente local para instalar os pacotes de teste e executar a suíte sem um DVR.
+A partir do código-fonte, use Python 3.11 ou superior e execute o instalador da plataforma. No Windows, use `instalar-windows.cmd` e `iniciar-windows.cmd` para desenvolvimento. Use o Python do ambiente local para instalar os pacotes de teste e executar a suíte sem um DVR.
 
 ```bash
 # Linux
@@ -165,7 +164,7 @@ A partir do código-fonte, execute o instalador da plataforma. Use o Python do a
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-O teste opcional `tests/queue_browser.py` usa Playwright e Google Chrome, com dados simulados. Para gerar os ZIPs e as somas SHA-256 em `dist/`, execute `python -m app.version` e depois `python tools/package.py` com o Python do ambiente. O empacotador usa uma lista explícita de arquivos.
+O teste opcional `tests/queue_browser.py` usa Playwright e Google Chrome, com dados simulados. Para gerar os ZIPs e as somas SHA-256 em `dist/`, execute `python -m app.version` e depois `python tools/package.py` com o Python do ambiente. O empacotador usa uma lista explícita de arquivos. Para gerar o instalador Windows x64, execute `python tools/build_windows.py` no Linux com NSIS 3.11 e acesso à internet. A compilação verifica o Python embarcado e as dependências de `tools/windows-wheels.txt` por SHA-256.
 
 O servidor combina FastAPI, Uvicorn, FFmpeg e hls.js Light 1.6.13. A [licença do hls.js](app/static/vendor/LICENSE) acompanha a biblioteca. O painel e a Ajuda funcionam sem CDN. Mudanças no código da aplicação, nos recursos estáticos e nas dependências principais incrementam a versão em `version.json` na próxima verificação. Atualize a Ajuda e inclua o registro de versão em cada distribuição.
 
